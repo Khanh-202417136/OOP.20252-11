@@ -17,8 +17,7 @@ public class VirusRepository {
 
         if (category.equalsIgnoreCase("enveloped")) {
             return new ArrayList<>(envelopedViruses);
-        } else if (category.equalsIgnoreCase("non-enveloped")
-                || category.equalsIgnoreCase("non enveloped")) {
+        } else if (category.equalsIgnoreCase("non-enveloped")|| category.equalsIgnoreCase("non enveloped")) {
             return new ArrayList<>(nonEnvelopedViruses);
         }
 

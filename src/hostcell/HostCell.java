@@ -1,3 +1,5 @@
+package hostcell;
+
 import java.util.List;
 
 public class HostCell {
@@ -10,7 +12,6 @@ public class HostCell {
         this.receptorList = receptorList;
         this.infected = false;
     }
-
     public String getCellName() {
         return cellName;
     }

@@ -1,4 +1,8 @@
+package virus.envelopedvirus;
 import java.util.List;
+
+import hostcell.HostCell;
+import virus.Virus;
 
 public abstract class EnvelopedVirus extends Virus {
     private String envelopeDescription;

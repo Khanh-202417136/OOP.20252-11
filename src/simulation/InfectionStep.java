@@ -1,3 +1,4 @@
+package simulation;
 public class InfectionStep {
     private int stepNumber;
     private String title;

@@ -1,4 +1,8 @@
+package virus.nonevelopedvirus;
 import java.util.List;
+
+import hostcell.HostCell;
+import virus.Virus;
 
 public abstract class NonEnvelopedVirus extends Virus {
     private String releaseMechanism;

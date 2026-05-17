@@ -1,4 +1,8 @@
+package virus;
 import java.util.List;
+
+import hostcell.HostCell;
+import simulation.InfectionStep;
 
 public abstract class Virus {
     private String name;

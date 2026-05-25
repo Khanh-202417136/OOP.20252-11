@@ -8,7 +8,6 @@ public abstract class EnvelopedVirus extends Virus {
     private String envelopeDescription;
     private List<String> glycoproteins;
     private String receptorName;
-
     public EnvelopedVirus(String name,
                           String nucleicAcidType,
                           String capsidDescription,

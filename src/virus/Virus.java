@@ -33,7 +33,6 @@ public abstract class Virus {
     public abstract List<InfectionStep> createInfectionSteps(HostCell host);
     public abstract void infect(HostCell host);
     public abstract String getVirusType();
-
     @Override
     public String toString() {
         return name;

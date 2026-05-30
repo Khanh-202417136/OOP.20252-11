@@ -1,37 +1,17 @@
 package virus.nonevelopedvirus;
-import java.util.List;
 
-import hostcell.HostCell;
+import cell.CellElement;
+import cell.HostCell;
 import virus.Virus;
+import virus.VirusElement;
+
 
 public abstract class NonEnvelopedVirus extends Virus {
-    private String releaseMechanism;
-    public NonEnvelopedVirus(String name,String nucleicAcidType, String capsidDescription,List<String> components, String releaseMechanism) {
-        super(name, nucleicAcidType, capsidDescription, false, components);
-        this.releaseMechanism = releaseMechanism;
+    public NonEnvelopedVirus(String name, String image, VirusElement acidNucleic, VirusElement capsid) {
+        super(name, image, acidNucleic, capsid); 
     }
-    public String getReleaseMechanism() {
-        return releaseMechanism;
-    }
-    public void attachToHost(HostCell host) {
-        System.out.println(getName() + " attaches to host cell " + host.getCellName() + ".");
-    }
-    public void dissolveCapsid() {
-        System.out.println(getName() + " dissolves its capsid.");
-    }
-
-    public void releaseNucleicAcid(HostCell host) {
-        System.out.println(getName() + " releases " + getNucleicAcidType() + " directly into host cell " + host.getCellName() + ".");
-    }
-    @Override
-    public String getVirusType() {
-        return "Non-enveloped";
-    }
-    @Override
-    public void infect(HostCell host) {
-        attachToHost(host);
-        dissolveCapsid();
-        releaseNucleicAcid(host);
-        host.markInfected();
+    public void penetrationAttack(HostCell hostCell){
+        CellElement cellMembrane = hostCell.getMembrane();
+        cellMembrane.setInfectionState(2);
     }
 }

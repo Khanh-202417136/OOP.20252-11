@@ -3,6 +3,8 @@ import java.util.List;
 
 import hostcell.HostCell;
 import simulation.InfectionStep;
+import javafx.scene.image.Image;
+import javafx.scene.layout.StackPane;
 
 public abstract class Virus {
     private String name;
@@ -19,7 +21,6 @@ public abstract class Virus {
         this.hasEnvelope = hasEnvelope;
         this.components = components;
     }
-
     public String getName() { return name; }
     public String getNucleicAcidType() { return nucleicAcidType; }
     public String getCapsidDescription() { return capsidDescription; }

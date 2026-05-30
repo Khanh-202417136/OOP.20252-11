@@ -1,4 +1,4 @@
-package virus.nonevelopedvirus;
+package virus.nonenvelopedvirus;
 
 import cell.CellElement;
 import cell.HostCell;
@@ -13,5 +13,8 @@ public abstract class NonEnvelopedVirus extends Virus {
     public void penetrationAttack(HostCell hostCell){
         CellElement cellMembrane = hostCell.getMembrane();
         cellMembrane.setInfectionState(2);
+    }
+    public void attackNucleus(HostCell cell, Virus virus){
+        cell.getChildren().add(virus);
     }
 }

@@ -1,7 +1,6 @@
 package cell;
 
 import java.io.IOException;
-import java.util.List;
 import javafx.scene.layout.StackPane;
 public class HostCell extends StackPane{
     private final CellElement spikes;

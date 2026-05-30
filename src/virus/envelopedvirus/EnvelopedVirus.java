@@ -1,5 +1,4 @@
 package virus.envelopedvirus;
-import java.util.List;
 
 import cell.HostCell;
 import virus.Virus;
@@ -12,6 +11,15 @@ public abstract class EnvelopedVirus extends Virus {
         super(name, image, acidNucleic, capsid); 
         this.lipidBilayer = lipidBilayer;
         this.glycoProtein = glycoProtein;
+    }
+    public void attackNucleus(HostCell cell, Virus virus){
+        cell.getChildren().add(virus);
+    }
+    public VirusElement getLipidBilayer(){
+        return lipidBilayer;
+    }
+    public VirusElement getGlycoProtein(){
+        return glycoProtein;
     }
     public abstract void fusionAttack(HostCell hostCell);
 }

@@ -1,8 +1,5 @@
 package virus;
-import java.util.List;
-
-import cell.HostCell;
-import simulation.InfectionStep;
+import java.util.HashMap;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 
@@ -35,6 +32,10 @@ public abstract class Virus extends StackPane {
 	public String getName() {
 		return name;
 	}
-	
-	
+    public HashMap<String,VirusElement> getFields(){
+        HashMap<String, VirusElement> fieldsMap = new HashMap<>();
+        fieldsMap.put("acidNucleic",this.getAcidNucleic());
+        fieldsMap.put("capsid",this.getCapsid());
+        return fieldsMap;
+    }
 }

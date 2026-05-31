@@ -109,6 +109,8 @@ public class InfectionProcessController {
             virusAnimation.setByY(targetY);
             virusAnimation.play();
             
+            isStep1Done = true;
+            
            
     }
     }
@@ -118,8 +120,9 @@ public class InfectionProcessController {
         // Chỉ cho phép chạy nếu Bước 1 đã hoàn thành và Bước 2 chưa chạy
         if (isStep1Done && !isStep2Done) {      
                descriptionArea.setText(readStepDescription("Step2.txt"));                         
-               isStep2Done = true; // Xác nhận hoàn thành Bước 2
                handleStep2Animation();
+               isStep2Done = true; // Xác nhận hoàn thành Bước 2
+
             
         }
     }
@@ -129,8 +132,9 @@ public class InfectionProcessController {
         // Ép luồng tuần tự: Phải hoàn thành Bước 1 và 2 thành công
         if (isStep1Done && isStep2Done && !isStep3Done) {
             descriptionArea.setText(readStepDescription("Step3.txt")); 
-            isStep3Done = true; // Kết thúc toàn bộ mô phỏng
             handleStep3Animation();
+            isStep3Done = true; // Kết thúc toàn bộ mô phỏng
+
         }
     }
     

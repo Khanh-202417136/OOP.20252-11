@@ -109,26 +109,18 @@ public class InfectionProcessController {
             virusAnimation.setByY(targetY);
             virusAnimation.play();
             
-            virusAnimation.setOnFinished(e -> {
-                isStep1Done = true; // Khóa và xác nhận hoàn thành Bước 1 khi hiệu ứng chạy xong
-            });
-        }
+           
+    }
     }
 
     @FXML
     void step2BtnPressed(ActionEvent event) throws AttackException {
         // Chỉ cho phép chạy nếu Bước 1 đã hoàn thành và Bước 2 chưa chạy
-        if (isStep1Done && !isStep2Done) {
-            if (virus instanceof Attack) {
-                descriptionArea.setText(readStepDescription("Step2.txt")); [cite: 29]
-                
-                // Kích hoạt logic sinh học biến đổi cấu trúc màng tế bào vật lý
-                ((Attack) virus).attackMembrane(cell);
-                
-                isStep2Done = true; // Xác nhận hoàn thành Bước 2
-            } else {
-                throw new AttackException();
-            }
+        if (isStep1Done && !isStep2Done) {      
+               descriptionArea.setText(readStepDescription("Step2.txt"));                         
+               isStep2Done = true; // Xác nhận hoàn thành Bước 2
+               handleStep2Animation();
+            
         }
     }
 
@@ -136,13 +128,18 @@ public class InfectionProcessController {
     void step3BtnPressed(ActionEvent event) {
         // Ép luồng tuần tự: Phải hoàn thành Bước 1 và 2 thành công
         if (isStep1Done && isStep2Done && !isStep3Done) {
-            descriptionArea.setText(readStepDescription("Step3.txt")); [cite: 29]
-            
-            // Bạn có thể viết tiếp hiệu ứng phóng thích vật chất di truyền đặc trưng của từng loài tại đây
-            // Giống như logic phân rã vỏ capsid của virus Adeno mà bạn đã thiết kế
-            
+            descriptionArea.setText(readStepDescription("Step3.txt")); 
             isStep3Done = true; // Kết thúc toàn bộ mô phỏng
+            handleStep3Animation();
         }
+    }
+    
+    private void handleStep2Animation() {
+    	
+    }
+    
+    private void handleStep3Animation() {
+    	
     }
 
     // --- ĐIỀU HƯỚNG MÀN HÌNH QUAY LẠI ---

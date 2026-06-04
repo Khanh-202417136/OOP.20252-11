@@ -47,7 +47,7 @@
                         </Label>
                         <TextArea editable="false" prefHeight="53.0" prefWidth="346.0" text="Name:" wrapText="true" />
                         <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" text="Structure:" wrapText="true" />
-                        <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" text="Component(Virus)/Function(Component):" wrapText="true" />
+                        <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" text="Function:" wrapText="true" />
                      </children>
                   </VBox>
                   <StackPane prefHeight="387.0" prefWidth="448.0" style="-fx-background-color: #F3F4F6; -fx-background-radius: 15;">

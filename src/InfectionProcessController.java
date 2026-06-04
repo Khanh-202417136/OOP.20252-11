@@ -1,4 +1,4 @@
-package controller;
+
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -18,8 +18,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import cell.HostCell;
 import virus.Virus;
-import virus.Attack;
-import exception.AttackException;
+
 
 public class InfectionProcessController {
 
@@ -72,7 +71,7 @@ public class InfectionProcessController {
         cell.setLayoutY(100);
 
         // Đưa các Node đồ họa vào lòng vùng không gian AnchorPane để hiển thị ra màn hình [cite: 22]
-        simulationPane.getChildren().addAll(cell, virus); [cite: 22]
+        simulationPane.getChildren().addAll(cell, virus);
 
         // Khởi tạo sẵn cấu hình hiệu ứng di chuyển cơ bản cho con Virus
         virusAnimation = new TranslateTransition();
@@ -99,7 +98,7 @@ public class InfectionProcessController {
     void step1BtnPressed(ActionEvent event) {
         if (!isStep1Done) {
             // Đọc và hiện chữ giải thích cho Bước 1 [cite: 29]
-            descriptionArea.setText(readStepDescription("Step1.txt")); [cite: 29]
+            descriptionArea.setText(readStepDescription("Step1.txt"));
             
             // Tính toán khoảng cách dịch chuyển: đưa virus tới chạm nhẹ vào rìa tế bào
             double targetX = cell.getLayoutX() - virus.getLayoutX() - 150;

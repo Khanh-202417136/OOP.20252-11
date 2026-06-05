@@ -1,40 +1,41 @@
 package virus;
-import java.util.List;
+import java.util.HashMap;
+import javafx.scene.image.Image;
+import javafx.scene.layout.StackPane;
 
-import hostcell.HostCell;
-import simulation.InfectionStep;
-
-public abstract class Virus {
+public abstract class Virus extends StackPane {
+    private VirusElement acidNucleic;
+    private VirusElement capsid;
+    private Image img;
     private String name;
-    private String nucleicAcidType;
-    private String capsidDescription;
-    private boolean hasEnvelope;
-    private List<String> components;
-
-    public Virus(String name, String nucleicAcidType, String capsidDescription,
-                 boolean hasEnvelope, List<String> components) {
+    public Virus(String name, String image, VirusElement acidNucleic, VirusElement capsid){
+        super();
         this.name = name;
-        this.nucleicAcidType = nucleicAcidType;
-        this.capsidDescription = capsidDescription;
-        this.hasEnvelope = hasEnvelope;
-        this.components = components;
+        this.acidNucleic = acidNucleic;
+        this.capsid = capsid;
+        this.img = new Image(image);
+        this.getChildren().add(acidNucleic);
+        this.getChildren().add(capsid);
     }
+    public Image getImg() {
+		return img;
+	}
 
-    public String getName() { return name; }
-    public String getNucleicAcidType() { return nucleicAcidType; }
-    public String getCapsidDescription() { return capsidDescription; }
-    public boolean hasEnvelope() { return hasEnvelope; }
-    public List<String> getComponents() { return components; }
+	public VirusElement getAcidNucleic() {
+		return acidNucleic;
+	}
 
-    public String getStructureDescription() {
-        return "Capsid: " + capsidDescription + ", Nucleic Acid: " + nucleicAcidType;
-    }
+	public VirusElement getCapsid() {
+		return capsid;
+	}
 
-    public abstract List<InfectionStep> createInfectionSteps(HostCell host);
-    public abstract void infect(HostCell host);
-    public abstract String getVirusType();
-    @Override
-    public String toString() {
-        return name;
+	public String getName() {
+		return name;
+	}
+    public HashMap<String,VirusElement> getFields(){
+        HashMap<String, VirusElement> fieldsMap = new HashMap<>();
+        fieldsMap.put("acidNucleic",this.getAcidNucleic());
+        fieldsMap.put("capsid",this.getCapsid());
+        return fieldsMap;
     }
 }

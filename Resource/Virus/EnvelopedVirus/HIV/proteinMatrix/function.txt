@@ -1,0 +1,1 @@
+Supports the viral envelope and helps organize internal virus components.

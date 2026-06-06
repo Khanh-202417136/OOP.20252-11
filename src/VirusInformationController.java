@@ -27,7 +27,7 @@ public class VirusInformationController {
     private Virus virus;
     private HashMap<String, VirusElement> virusElementMap;
 
-    @FXML private Button backBtn;          
+    @FXML private Button backBtn;         
     @FXML private Label virusTypeLabel;    
     @FXML private Label virusNameLabel;    
     @FXML private TextArea nameArea;       

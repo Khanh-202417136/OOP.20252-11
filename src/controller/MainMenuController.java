@@ -250,28 +250,28 @@ public class MainMenuController {
     // Replace these with your real classes
     // =========================
 
-    private Virus getEnvelopeVirus1() {
+    private Virus Covid() {
         // Example:
         // return new Chikungunya();
         System.out.println("Map EnvelopeVirus1 to a real Virus object.");
         return null;
     }
 
-    private Virus getEnvelopeVirus2() {
+    private Virus HIV() {
         // Example:
         // return new HIV();
         System.out.println("Map EnvelopeVirus2 to a real Virus object.");
         return null;
     }
 
-    private Virus getNonEnvelopeVirus1() {
+    private Virus Adeno() {
         // Example:
         // return new Adenovirus();
         System.out.println("Map NonEnvelopeVirus1 to a real Virus object.");
         return null;
     }
 
-    private Virus getNonEnvelopeVirus2() {
+    private Virus Polio() {
         // Example:
         // return new Poliovirus();
         System.out.println("Map NonEnvelopeVirus2 to a real Virus object.");

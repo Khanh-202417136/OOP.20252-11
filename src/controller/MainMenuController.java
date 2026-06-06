@@ -17,6 +17,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import virus.Virus;
+import virus.VirusElement;
+import virus.envelopedvirus.Covid19;
+import virus.envelopedvirus.HivVirus;
+import virus.nonenvelopedvirus.AdenoVirus;
+import virus.nonenvelopedvirus.PolioVirus;
 
 public class MainMenuController {
 
@@ -140,16 +145,16 @@ public class MainMenuController {
     // =========================
 
     @FXML
-    private void handleEnvelopeVirus1(ActionEvent event) {
-        Virus virus = getEnvelopeVirus1();
+    private void handleCovid(ActionEvent event) {
+        Virus virus = Covid();
         if (virus != null) {
             openVirusInformation(event, virus);
         }
     }
 
     @FXML
-    private void handleEnvelopeVirus2(ActionEvent event) {
-        Virus virus = getEnvelopeVirus2();
+    private void handleHIV(ActionEvent event) {
+        Virus virus = Hiv();
         if (virus != null) {
             openVirusInformation(event, virus);
         }
@@ -160,16 +165,16 @@ public class MainMenuController {
     // =========================
 
     @FXML
-    private void handleNonEnvelopeVirus1(ActionEvent event) {
-        Virus virus = getNonEnvelopeVirus1();
+    private void handleNonAdeno(ActionEvent event) {
+        Virus virus = Adeno();
         if (virus != null) {
             openVirusInformation(event, virus);
         }
     }
 
     @FXML
-    private void handleNonEnvelopeVirus2(ActionEvent event) {
-        Virus virus = getNonEnvelopeVirus2();
+    private void handlePolio(ActionEvent event) {
+        Virus virus = Polio();
         if (virus != null) {
             openVirusInformation(event, virus);
         }
@@ -251,30 +256,75 @@ public class MainMenuController {
     // =========================
 
     private Virus Covid() {
-        // Example:
-        // return new Chikungunya();
-        System.out.println("Map EnvelopeVirus1 to a real Virus object.");
-        return null;
+       try {
+       VirusElement acidNucleic =  VirusElement.createVirusComponent("Covid/acidNucleic");
+       VirusElement capsid =  VirusElement.createVirusComponent("Covid/capsid");
+       VirusElement eProtein = VirusElement.createVirusComponent("Covid/eProtein");
+       VirusElement glycoProtein = VirusElement.createVirusComponent("Covid/glycoProtein");
+       VirusElement lipidBilayer = VirusElement.createVirusComponent("Covid/lipidBilayer");
+       VirusElement mProtein =  VirusElement.createVirusComponent("Covid/mProtein");
+       String covidPath = getClass().getResource("/virus_preview_images/preview_covid19.png").toExternalForm(); 
+       return new Covid19("Covid",covidPath,acidNucleic,capsid,lipidBilayer,glycoProtein,eProtein,mProtein);
+       } catch (IOException e){
+    	   e.printStackTrace();
+       }
+       return null;
     }
 
-    private Virus HIV() {
-        // Example:
-        // return new HIV();
-        System.out.println("Map EnvelopeVirus2 to a real Virus object.");
-        return null;
-    }
+    
+    private Virus Hiv() {
+    	    try {
+    	        // Khởi tạo 8 thành phần cấu tạo của HIV dựa theo cây thư mục Resource
+    	        VirusElement acidNucleic = VirusElement.createVirusComponent("HIV/acidNucleic");
+    	        VirusElement capsid = VirusElement.createVirusComponent("HIV/capsid");
+    	        VirusElement glycoProtein = VirusElement.createVirusComponent("HIV/glycoProtein");
+    	        VirusElement integrase = VirusElement.createVirusComponent("HIV/integrase");
+    	        VirusElement lipidBilayer = VirusElement.createVirusComponent("HIV/lipidBilayer");
+    	        VirusElement proteinMatrix = VirusElement.createVirusComponent("HIV/proteinMatrix");
+    	        VirusElement reverseTranscriptase = VirusElement.createVirusComponent("HIV/reverseTranscriptase");
+    	        VirusElement tat = VirusElement.createVirusComponent("HIV/tat");     	        
+    	        String hivPath = getClass().getResource("/virus_preview_images/preview_hiv.png").toExternalForm();
+    	        return new HivVirus("HIV", hivPath, acidNucleic, capsid, lipidBilayer, glycoProtein,tat,integrase, reverseTranscriptase, proteinMatrix);
+    	        
+    	    } catch (IOException e) {
+    	        e.printStackTrace();
+    	    }
+    	    return null;
+    	}
+    
 
     private Virus Adeno() {
-        // Example:
-        // return new Adenovirus();
-        System.out.println("Map NonEnvelopeVirus1 to a real Virus object.");
+        try {
+            VirusElement acidNucleic = VirusElement.createVirusComponent("Adeno/acidNucleic");
+            VirusElement capsid = VirusElement.createVirusComponent("Adeno/capsid");
+            VirusElement hexon = VirusElement.createVirusComponent("Adeno/hexon");
+            VirusElement fiber = VirusElement.createVirusComponent("Adeno/fiber");
+            VirusElement pentonBase = VirusElement.createVirusComponent("Adeno/pentonBase");
+                        
+            String adenoPath = getClass().getResource("/virus_preview_images/preview_adeno.png").toExternalForm();
+            return new AdenoVirus("Adeno", adenoPath, acidNucleic, capsid, hexon, fiber, pentonBase);
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         return null;
     }
 
     private Virus Polio() {
-        // Example:
-        // return new Poliovirus();
-        System.out.println("Map NonEnvelopeVirus2 to a real Virus object.");
+        try {
+            VirusElement acidNucleic = VirusElement.createVirusComponent("Polio/acidNucleic");
+            VirusElement capsid = VirusElement.createVirusComponent("Polio/capsid");
+            VirusElement vp1 = VirusElement.createVirusComponent("Polio/vp1");
+            VirusElement vp2 = VirusElement.createVirusComponent("Polio/vp2");
+            VirusElement vp3 = VirusElement.createVirusComponent("Polio/vp3");
+            VirusElement vp4 = VirusElement.createVirusComponent("Polio/vp4");
+                        
+            String polioPath = getClass().getResource("/virus_preview_images/preview_polio.png").toExternalForm();   
+            return new PolioVirus("Polio", polioPath, acidNucleic, capsid, vp1, vp2, vp3, vp4);
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         return null;
     }
 }

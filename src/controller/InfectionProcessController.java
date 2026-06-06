@@ -116,7 +116,7 @@ public class InfectionProcessController {
     }
 
     @FXML
-    void step2BtnPressed(ActionEvent event) throws AttackException {
+    void step2BtnPressed(ActionEvent event) {
         // Chỉ cho phép chạy nếu Bước 1 đã hoàn thành và Bước 2 chưa chạy
         if (isStep1Done && !isStep2Done) {      
                descriptionArea.setText(readStepDescription("Step2.txt"));                         

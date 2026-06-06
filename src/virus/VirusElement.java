@@ -12,7 +12,7 @@ public class VirusElement extends ImageView {
     private final String structure;
     private final String function;
     private final Image img;
-    private static final String RESOURCE_BASE_PATH = "src/Resource/";
+    private static final String RESOURCE_BASE_PATH = "Resource/";
     public VirusElement(String name, String structure, String function, String imagePath){
         super(new Image(imagePath));
         this.name = name;

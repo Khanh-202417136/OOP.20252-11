@@ -1,0 +1,1 @@
+Controls what enters and leaves the cell, and is the first part affected when the virus attacks

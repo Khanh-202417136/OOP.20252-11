@@ -1,0 +1,1 @@
+Represents a regulatory viral protein that boosts viral gene expression.

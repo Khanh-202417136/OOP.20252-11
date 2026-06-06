@@ -116,7 +116,7 @@ public class VirusInformationController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainScreen.fxml"));
         
-        MainScreenController controller = new MainScreenController();
+        MainMenuController controller = new MainMenuController();
         loader.setController(controller);
         
         Parent root = loader.load();

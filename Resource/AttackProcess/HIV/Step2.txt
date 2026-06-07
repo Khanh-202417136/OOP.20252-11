@@ -1,1 +1,1 @@
-Step 2 of HIV
+The viral envelope fuses with the host cell membrane, allowing HIV to release its RNA and enzymes into the cytoplasm. The enzyme reverse transcriptase converts viral RNA into DNA.

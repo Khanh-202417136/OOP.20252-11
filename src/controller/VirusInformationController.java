@@ -1,9 +1,6 @@
 package controller;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.HashMap;
 
 import javafx.event.ActionEvent;
@@ -15,6 +12,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
@@ -27,7 +25,6 @@ public class VirusInformationController {
     private Virus virus;
     private HashMap<String, VirusElement> virusElementMap;
 
-    @FXML private Button backBtn;         
     @FXML private Label virusTypeLabel;    
     @FXML private Label virusNameLabel;    
     @FXML private TextArea nameArea;       
@@ -35,7 +32,6 @@ public class VirusInformationController {
     @FXML private TextArea functionArea;   
     @FXML private ImageView imgView;       
     @FXML private HBox componentButtonBox; 
-    @FXML private Button showInfectionBtn; 
 
     public VirusInformationController(Virus virus) {
         this.virus = virus;
@@ -44,23 +40,22 @@ public class VirusInformationController {
 
     @FXML
     public void initialize() {
+        virusTypeLabel.setText(virus.getClass().getSuperclass().getSimpleName());
         virusNameLabel.setText(virus.getName());
         componentButtonBox.getChildren().clear();
 
-        // --- 1. NÚT TỔNG QUAN (OVERVIEW) ---
+        // --- 1. NÚT OVERVIEW (TỔNG QUAN) ---
         Button defaultBtn = new Button("Overview");
         defaultBtn.setStyle("-fx-background-color: #7C3AED; -fx-text-fill: white; -fx-background-radius: 10;");
         
         defaultBtn.setOnAction(e -> {
-            imgView.setImage(virus.getImg());
+            // Nạp ảnh tổng quan an toàn qua hàm hỗ trợ chống lỗi đường dẫn
+            imgView.setImage(readOverviewImage());
             
-            // Xử lý tự tạo chuỗi liệt kê các Element của con Virus
             String componentNames = String.join(", ", virusElementMap.keySet());
-            
-            // Đổ text tự định nghĩa (Không load file)
             nameArea.setText(virus.getName());
             structureArea.setText("Overview structure of " + virus.getName() + " includes:\n" + componentNames); 
-            functionArea.setText(""); // Để trống theo yêu cầu
+            functionArea.setText(""); 
         });
         
         componentButtonBox.getChildren().add(defaultBtn);
@@ -72,11 +67,10 @@ public class VirusInformationController {
             
             compBtn.setOnAction(e -> {
                 VirusElement compData = virusElementMap.get(componentName);
-                
                 if (compData != null) {
-                    imgView.setImage(compData.getImg());
+                    // ĐÃ CẬP NHẬT: Tự động nạp ảnh động bằng ClassLoader Stream từ thư mục VirusData mới
+                    imgView.setImage(readComponentImage(componentName));
                     
-                    // Gọi hàm load file trực tiếp theo cấu trúc thư mục
                     nameArea.setText(readComponentFile(componentName, "name.txt"));
                     structureArea.setText(readComponentFile(componentName, "structure.txt"));
                     functionArea.setText(readComponentFile(componentName, "function.txt"));
@@ -86,35 +80,70 @@ public class VirusInformationController {
             componentButtonBox.getChildren().add(compBtn);
         }
 
-        // Tự động giả lập bấm nút Overview khi vừa mở màn hình để nạp thông tin tổng quan
+        // Tự động kích hoạt nút Overview khi mở màn hình
         defaultBtn.fire(); 
     }
 
-    // --- HÀM HỖ TRỢ: ĐỌC FILE THEO ĐƯỜNG DẪN ĐỘNG ---
+    // --- HÀM HỖ TRỢ: ĐỌC FILE VĂN BẢN ĐỘNG ---
     private String readComponentFile(String componentName, String fileName) {
         try {
-            // Lấy loại virus (vd: EnvelopeVirus) từ tên Class cha
-            String virusType = virus.getClass().getSuperclass().getSimpleName(); 
-            // Lấy tên virus (vd: Chikungunya)
             String virusName = virus.getName(); 
-
-            // Lắp ráp đường dẫn: src/Resource/EnvelopeVirus/Chikungunya/AcidNucleic/name.txt
-            Path filePath = Paths.get("src/Resource", virusType, virusName, componentName, fileName);
+            String resourcePath = "VirusData/" + virusName + "/" + componentName + "/" + fileName;
             
-            if (Files.exists(filePath)) {
-                return new String(Files.readAllBytes(filePath));
+            try (java.io.InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
+                if (is != null) {
+                    return new String(is.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                }
             }
-        } catch (IOException e) {
+        } catch (java.io.IOException e) {
             e.printStackTrace();
         }
         return "File not found: " + fileName;
+    }
+
+    // --- HÀM HỖ TRỢ ĐẮC LỰC: NẠP ẢNH BỘ PHẬN TỪ VIRUSDATA ---
+    private Image readComponentImage(String componentName) {
+        try {
+            String virusName = virus.getName();
+            // Xây dựng đường dẫn ảnh chuẩn đến thư mục VirusData mới đổi tên
+            String resourcePath = "VirusData/" + virusName + "/" + componentName + "/image.png";
+            
+            java.io.InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);
+            if (is != null) {
+                return new Image(is);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null; // Trả về null nếu không thấy ảnh để tránh sập app
+    }
+
+    // --- HÀM HỖ TRỢ: NẠP ẢNH TỔNG QUAN VIRUS AN TOÀN ---
+    private Image readOverviewImage() {
+        if (virus.getImg() != null) {
+            return virus.getImg();
+        }
+        // Phương án dự phòng nếu hàm getImg() gốc bị lỗi định dạng URL trên một số máy
+        try {
+            String name = virus.getName().toLowerCase();
+            if (name.equals("covid")) name = "covid19"; // Đồng bộ với preview_covid19.png
+            String resourcePath = "virus_preview_images/preview_" + name + ".png";
+            
+            java.io.InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);
+            if (is != null) {
+                return new Image(is);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     // --- ĐIỀU HƯỚNG MÀN HÌNH QUAY LẠI ---
     @FXML
     void backBtnPressed(ActionEvent event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainScreen.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainMenuFrame.fxml"));
         
         MainMenuController controller = new MainMenuController();
         loader.setController(controller);
@@ -130,7 +159,8 @@ public class VirusInformationController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/InfectionProcess.fxml"));
         
-        InfectionProcessController controller = new InfectionProcessController(this.virus);
+        // Factory: chọn đúng controller theo tên virus
+        InfectionProcessController controller = createAttackController(this.virus);
         loader.setController(controller);
         
         Parent root = loader.load();
@@ -138,4 +168,13 @@ public class VirusInformationController {
         stage.setScene(new Scene(root));
         stage.show();
     }
+
+    private InfectionProcessController createAttackController(Virus virus) {
+        switch (virus.getName()) {
+            case "Covid":   return new CovidAttackProcessController(virus);
+         
+            default:        return new InfectionProcessController(virus);
+        }
+    }
 }
+

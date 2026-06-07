@@ -1,9 +1,10 @@
 package virus;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.InputStream;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -13,36 +14,65 @@ public class VirusElement extends ImageView {
     private final String function;
     private final Image img;
    
-    private static final String RESOURCE_BASE_PATH = "Resource/Virus/";
-    public VirusElement(String name, String structure, String function, String imagePath){
-        super(new Image(imagePath));
+    // ĐÃ SỬA: Đổi "Virus/" thành "VirusData/" để khớp hoàn toàn với thư mục mới
+    private static final String RESOURCE_BASE_PATH = "VirusData/";
+    
+    public VirusElement(String name, String structure, String function, String imagePath) {
+        // Kiểm tra null an toàn trước khi nạp ảnh
+        super(imagePath != null ? new Image(imagePath) : null);
         this.name = name;
         this.structure = structure;
         this.function = function;
         this.img = this.getImage();
+        
+        // Setup kích thước mặc định cho ảnh bộ phận
         this.setFitWidth(300);
         this.setFitHeight(200);
     }
-    public static VirusElement createVirusComponent(String folderName) throws IOException{
-        Path folderPath = Paths.get(RESOURCE_BASE_PATH, folderName);
-        Path namePath = folderPath.resolve("name.txt");
-        Path structurePath = folderPath.resolve("structure.txt");
-        Path functionPath = folderPath.resolve("function.txt");
-        Path imgPath = folderPath.resolve("image.png");
+    
+    public static VirusElement createVirusComponent(String folderName) {
+        // Tự động nối đường dẫn: "VirusData/" + "Covid/acidNucleic" + "/"
+        String basePath = RESOURCE_BASE_PATH + folderName + "/";
 
-        String nameData = Files.exists(namePath) ? Files.readString(namePath) : null;
-        String structureData = Files.exists(structurePath) ? Files.readString(structurePath) : null;
-        String functionData = Files.exists(functionPath) ? Files.readString(functionPath) : null;
-        String imgUri = imgPath.toUri().toString();
+        // Lấy dữ liệu Text bằng Stream
+        String nameData = readTextResource(basePath + "name.txt");
+        String structureData = readTextResource(basePath + "structure.txt");
+        String functionData = readTextResource(basePath + "function.txt");
+
+        // Lấy URL của hình ảnh
+        URL imgUrl = VirusElement.class.getClassLoader().getResource(basePath + "image.png");
+        String imgUri = (imgUrl != null) ? imgUrl.toExternalForm() : null;
+        
+        // Báo lỗi ra Console nếu bị thiếu ảnh để dễ debug
+        if (imgUri == null) {
+            System.out.println("CẢNH BÁO [VirusElement]: Không tìm thấy ảnh tại đường dẫn -> " + basePath + "image.png");
+        }
+
         return new VirusElement(nameData, structureData, functionData, imgUri);
     }
-    public Image getImg(){
+    
+    // Hàm hỗ trợ đọc file text từ Classpath, ép kiểu UTF_8 để không bị lỗi font Tiếng Việt / Ký tự lạ
+    private static String readTextResource(String filePath) {
+        try (InputStream is = VirusElement.class.getClassLoader().getResourceAsStream(filePath)) {
+            if (is != null) {
+                return new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null; // Trả về null nếu không tìm thấy file
+    }
+    
+    public Image getImg() {
         return this.img;
     }
-    public String getName(){
+    
+    public String getName() {
         return this.name;
     }
-    public String toString(){
-        return String.format("Name: %s\nStructure: %s\nFunction: %s\n",this.name,this.structure, this.function);
+    
+    @Override
+    public String toString() {
+        return String.format("Name: %s\nStructure: %s\nFunction: %s\n", this.name, this.structure, this.function);
     }
 }

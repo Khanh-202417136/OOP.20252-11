@@ -1,27 +1,32 @@
 package cell;
 
-import java.io.IOException;
 import javafx.scene.layout.StackPane;
-public class HostCell extends StackPane{
-    private final CellElement spikes;
+
+public class HostCell extends StackPane {
+    private final CellElement nucleus; // Đã đổi tên biến cho chuẩn
     private final CellElement membrane;
-    public HostCell(CellElement spikes, CellElement membrane){
+
+    public HostCell(CellElement nucleus, CellElement membrane) {
         super();
-        this.spikes = spikes;
+        this.nucleus = nucleus;
         this.membrane = membrane;
         this.setPrefSize(170, 120);
-        this.getChildren().addAll(membrane, spikes);
-    }
-    public static HostCell createCell() throws IOException{
-        CellElement spikes = CellElement.createCellElement("Cell/Spikes");
-        CellElement membrane = CellElement.createCellElement("Cell/Membrane");
-        return new HostCell(spikes, membrane);
-    }
-    public CellElement getSpikes(){
-        return spikes;
-    }
-    public CellElement getMembrane(){
-        return membrane;
+        // Add màng trước (nằm dưới), nhân sau (nằm trên)
+        this.getChildren().addAll(membrane, nucleus);
     }
 
+    public static HostCell createCell() {
+        // SỬA TÊN TỪ "Cell/..." THÀNH "HostCell/..."
+        CellElement nucleus = CellElement.createCellElement("HostCell/Nucleus");
+        CellElement membrane = CellElement.createCellElement("HostCell/Membrane");
+        return new HostCell(nucleus, membrane);
+    }
+
+    public CellElement getNucleus() {
+        return nucleus;
+    }
+
+    public CellElement getMembrane() {
+        return membrane;
+    }
 }

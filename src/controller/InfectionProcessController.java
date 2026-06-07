@@ -1,10 +1,10 @@
 package controller;
 
-
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+
+import cell.HostCell;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,75 +17,75 @@ import javafx.scene.control.TextArea;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import cell.HostCell;
 import virus.Virus;
-
+import virus.VirusElement;
 
 public class InfectionProcessController {
 
-    // --- DỮ LIỆU LOGIC & ĐỒ HỌA ---
-    private Virus virus;
-    private HostCell cell;
-    private String virusFolderName;
+    protected Virus virus;
+    protected HostCell cell;
+    protected String virusFolderName;
     
-    // Biến cờ kiểm soát luồng bấm nút tuần tự Step 1 -> Step 2 -> Step 3
-    private boolean isStep1Done = false;
-    private boolean isStep2Done = false;
-    private boolean isStep3Done = false;
+    protected boolean isStep1Done = false;
+    protected boolean isStep2Done = false;
+    protected boolean isStep3Done = false;
     
-    private TranslateTransition virusAnimation;
+    protected TranslateTransition virusAnimation;
 
-    // --- THÀNH PHẦN GIAO DIỆN (Cần đặt fx:id trong Scene Builder) ---
-    @FXML private Button backToInfoBtn;       // Nút "Back to info" ở góc trên [cite: 19]
-    @FXML private Button backToMainMenuBtn;   // Nút "Back to MainScreen" ở dưới cùng [cite: 21]
-    @FXML private AnchorPane simulationPane;  // Vùng màu cam dùng để diễn hoạt đồ họa [cite: 22]
-    @FXML private Button step1Btn;            // Nút Step 1 [cite: 24]
-    @FXML private Button step2Btn;            // Nút Step 2 [cite: 25]
-    @FXML private Button step3Btn;            // Nút Step 3 [cite: 26]
-    @FXML private TextArea descriptionArea;   // Ô TextArea hiển thị lời thoại từng bước [cite: 29]
+    @FXML protected Button backToInfoBtn;        
+    @FXML protected Button backToMainMenuBtn;    
+    @FXML protected AnchorPane simulationPane;   
+    @FXML protected Button step1Btn;             
+    @FXML protected Button step2Btn;             
+    @FXML protected Button step3Btn;             
+    @FXML protected TextArea descriptionArea;    
 
-    // --- CONSTRUCTOR NHẬN DỮ LIỆU TỪ MÀN HÌNH TRƯỚC ---
     public InfectionProcessController(Virus virus) {
         this.virus = virus;
-        this.virusFolderName = virus.getName(); // Dùng tên virus làm tên folder chứa tài nguyên text
+        this.virusFolderName = virus.getName(); 
     }
 
-    // --- HÀM KHỞI TẠO ĐỒ HỌA MÔ PHỎNG ---
     @FXML
     public void initialize() {
         try {
-            // Khởi tạo thực thể tế bào chủ
             cell = HostCell.createCell();
+            
+            // Thiết lập tế bào ở trạng thái 0 (uninfected)
+            cell.getMembrane().setInfectionState(0);
+            cell.getNucleus().setInfectionState(0); 
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        descriptionArea.setEditable(false); // Khóa không cho sửa văn bản [cite: 29]
-        descriptionArea.setText("Click 'Step 1' to start the infection simulation process."); // Lời chào đầu [cite: 29]
+        // Bật hiển thị (visible) lại toàn bộ các thành phần của virus
+        if (virus != null && virus.getFields() != null) {
+            for (VirusElement component : virus.getFields().values()) {
+                component.setVisible(true);
+            }
+        }
 
-        // Thiết lập vị trí ban đầu của Virus và Tế bào trên vùng không gian mô phỏng (simulationPane) [cite: 22]
-        // (Bạn có thể tinh chỉnh lại tọa độ X, Y này tùy theo kích thước ảnh thực tế của bạn)
+        descriptionArea.setEditable(false); 
+        descriptionArea.setText("Click 'Step 1' to start the infection simulation process."); 
+
         virus.setLayoutX(50);
         virus.setLayoutY(200);
         
         cell.setLayoutX(600);
         cell.setLayoutY(100);
 
-        // Đưa các Node đồ họa vào lòng vùng không gian AnchorPane để hiển thị ra màn hình [cite: 22]
         simulationPane.getChildren().addAll(cell, virus);
 
-        // Khởi tạo sẵn cấu hình hiệu ứng di chuyển cơ bản cho con Virus
         virusAnimation = new TranslateTransition();
         virusAnimation.setNode(virus);
         virusAnimation.setDuration(Duration.seconds(2.5));
     }
 
-    // --- ĐỌC TẬP TIN VĂN BẢN ĐỘNG TRỢ GIÚP ---
-    private String readStepDescription(String stepFileName) {
-        try {
-            Path filePath = Paths.get("src/Resource/AttackProcess/", virusFolderName, stepFileName);
-            if (Files.exists(filePath)) {
-                return new String(Files.readAllBytes(filePath));
+    // --- ĐÃ SỬA: Dùng dấu "/" để vào đúng thư mục AttackProcess ---
+    protected String readStepDescription(String stepFileName) {
+        String resourcePath = "AttackProcess/" + virusFolderName + "/" + stepFileName;
+        try (InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
+            if (is != null) {
+                return new String(is.readAllBytes(), StandardCharsets.UTF_8);
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -93,68 +93,52 @@ public class InfectionProcessController {
         return "Missing data description for " + stepFileName;
     }
 
-    // --- XỬ LÝ HÀNH ĐỘNG CÁC BƯỚC MÔ PHỎNG ---
-
     @FXML
     void step1BtnPressed(ActionEvent event) {
         if (!isStep1Done) {
-            // Đọc và hiện chữ giải thích cho Bước 1 [cite: 29]
             descriptionArea.setText(readStepDescription("Step1.txt"));
             
-            // Tính toán khoảng cách dịch chuyển: đưa virus tới chạm nhẹ vào rìa tế bào
             double targetX = cell.getLayoutX() - virus.getLayoutX() - 150;
             double targetY = cell.getLayoutY() - virus.getLayoutY() + 50;
             
             virusAnimation.setByX(targetX);
             virusAnimation.setByY(targetY);
+            
+            virusAnimation.setOnFinished(e -> {
+                cell.getMembrane().setInfectionState(1);
+            });
+            
             virusAnimation.play();
-            
             isStep1Done = true;
-            
-           
-    }
+        }
     }
 
     @FXML
     void step2BtnPressed(ActionEvent event) {
-        // Chỉ cho phép chạy nếu Bước 1 đã hoàn thành và Bước 2 chưa chạy
         if (isStep1Done && !isStep2Done) {      
-               descriptionArea.setText(readStepDescription("Step2.txt"));                         
-               handleStep2Animation();
-               isStep2Done = true; // Xác nhận hoàn thành Bước 2
-
-            
+            descriptionArea.setText(readStepDescription("Step2.txt"));                          
+            handleStep2Animation();
+            isStep2Done = true; 
         }
     }
 
     @FXML
     void step3BtnPressed(ActionEvent event) {
-        // Ép luồng tuần tự: Phải hoàn thành Bước 1 và 2 thành công
         if (isStep1Done && isStep2Done && !isStep3Done) {
             descriptionArea.setText(readStepDescription("Step3.txt")); 
             handleStep3Animation();
-            isStep3Done = true; // Kết thúc toàn bộ mô phỏng
-
+            isStep3Done = true; 
         }
     }
     
-    private void handleStep2Animation() {
-    	
-    }
-    
-    private void handleStep3Animation() {
-    	
-    }
+    protected void handleStep2Animation() { }
+    protected void handleStep3Animation() { }
 
-    // --- ĐIỀU HƯỚNG MÀN HÌNH QUAY LẠI ---
-
-    // Quay lại màn hình thông tin chi tiết virus trước đó [cite: 19]
     @FXML
-    void backToInfoBtnPressed(ActionEvent event) throws IOException, GetFieldException {
+    void backToInfoBtnPressed(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/VirusInformation.fxml"));
         
-        // Trả lại dữ liệu virus để màn hình thông tin nạp lại từ đầu
         VirusInformationController controller = new VirusInformationController(this.virus);
         loader.setController(controller);
         
@@ -164,14 +148,12 @@ public class InfectionProcessController {
         stage.show();
     }
 
-    // Quay thẳng về màn hình Menu chính của ứng dụng [cite: 21]
     @FXML
-    void backToMainMenuBtnPressed(ActionEvent event) throws IOException {
+    void backToMainMenuBtnPressed(ActionEvent event) throws Exception {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainScreen.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainMenuFrame.fxml"));
         
-        MainScreenController controller = new MainScreenController();
-        loader.setController(controller);
+        loader.setController(new MainMenuController());
         
         Parent root = loader.load();
         stage.setTitle("VIRUS MAIN MENU");

@@ -13,14 +13,14 @@
    <children>
       <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0" spacing="15.0">
          <children>
-            <ImageView fx:id="imgEnveloped" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-            <Button fx:id="btnEnvelopeVirus1" mnemonicParsing="false" onAction="#handleEnvelopeVirus1" prefHeight="40.0" prefWidth="150.0" text="EnvelopeVirus1" />
+            <ImageView fx:id="imgEnvelope1" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+            <Button mnemonicParsing="false" onAction="#handleCovid" prefHeight="40.0" prefWidth="150.0" text="Covid-19" />
          </children>
       </VBox>
-      <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0">
+      <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0" spacing="15.0">
          <children>
-            <ImageView fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-            <Button fx:id="btnEnvelopeVirus2" mnemonicParsing="false" onAction="#handleEnvelopeVirus2" prefHeight="40.0" prefWidth="150.0" text="EnvelopeVirus2" />
+            <ImageView fx:id="imgEnvelope2" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+            <Button mnemonicParsing="false" onAction="#handleHIV" prefHeight="40.0" prefWidth="150.0" text="HIV" />
          </children>
       </VBox>
    </children>

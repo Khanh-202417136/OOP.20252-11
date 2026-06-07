@@ -10,11 +10,17 @@ public class HostCell extends StackPane {
         super();
         this.nucleus = nucleus;
         this.membrane = membrane;
-        this.setPrefSize(170, 120);
-        // Add màng trước (nằm dưới), nhân sau (nằm trên)
+        
+        // Nới rộng cái khung chứa tổng lên 490 để không bị kích ứng tràn viền
+        this.setPrefSize(490, 490);
+        this.setMinSize(490, 490);
+        this.setMaxSize(490, 490);
+        
+        membrane.setScaleX(1.4);
+        membrane.setScaleY(1.4);
+        
         this.getChildren().addAll(membrane, nucleus);
     }
-
     public static HostCell createCell() {
         // SỬA TÊN TỪ "Cell/..." THÀNH "HostCell/..."
         CellElement nucleus = CellElement.createCellElement("HostCell/Nucleus");

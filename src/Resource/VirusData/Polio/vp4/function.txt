@@ -1,0 +1,1 @@
+Represents a smaller internal capsid protein associated with the compact shell.

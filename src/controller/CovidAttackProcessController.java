@@ -1,54 +1,67 @@
 package controller;
 
+import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
+import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
 import javafx.util.Duration;
 import virus.Virus;
+import virus.VirusElement;
+import virus.envelopedvirus.Covid19;
 
 public class CovidAttackProcessController extends InfectionProcessController {
 
+    private Covid19 covid;
+
     public CovidAttackProcessController(Virus virus) {
         super(virus);
+        if (virus instanceof Covid19) {
+            this.covid = (Covid19) virus;
+        }
     }
 
+    /**
+     * Step 2: Fusion Attack
+     * Màng lipid của Covid-19 hợp nhất với màng tế bào chủ.
+     */
     @Override
     protected void handleStep2Animation() {
-        // 1. Membrane nhiễm bệnh hoàn toàn (state = 2)
-        cell.getMembrane().setInfectionState(2);
-
-        // 2. Bỏ ảnh glycoProtein của virus đi
-        if (virus.getFields().containsKey("glycoProtein")) {
-            virus.getFields().get("glycoProtein").setVisible(false);
-        }
-
-        // 3. Cho virus di chuyển chạm nhẹ vào nhân
-        TranslateTransition t2 = new TranslateTransition(Duration.seconds(2), virus);
-        t2.setByX(120); 
-        t2.setByY(0);
-
-        t2.setOnFinished(e -> {
-            // 4. Khi chạm xong, nhân ở trạng thái đang nhiễm (state = 1)
-            cell.getNucleus().setInfectionState(1);
-            
-            // Bỏ ảnh capsid của virus đi
-            if (virus.getFields().containsKey("capsid")) {
-                virus.getFields().get("capsid").setVisible(false);
-            }
+        if (covid == null) return;
+        TranslateTransition moveCloser = new TranslateTransition(Duration.seconds(1.2), covid);
+        moveCloser.setByX(80);
+        moveCloser.setByY(0);
+        moveCloser.setOnFinished(e -> {
+            covid.fusionAttack(getCell());
         });
-        
-        t2.play();
-    }
 
+        moveCloser.play();
+    }
     @Override
     protected void handleStep3Animation() {
-        // 1. Cho virus di chuyển hẳn vào trong nhân
-        TranslateTransition t3 = new TranslateTransition(Duration.seconds(1.5), virus);
-        t3.setByX(80); 
-        
-        t3.setOnFinished(e -> {
-            // 2. Nhân bị nhiễm hoàn toàn (state = 2)
-            cell.getNucleus().setInfectionState(2);
+        if (covid == null) return;
+    
+        // Bước 1: Xóa tất cả trừ acidNucleic
+        for (VirusElement component : covid.getFields().values()) {
+            if (!component.equals(covid.getAcidNucleic())) {
+                FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.01), component);
+                fadeOut.setFromValue(2);
+                fadeOut.setToValue(0.0);
+                fadeOut.play();
+                fadeOut.setOnFinished(e -> {
+                    covid.getChildren().remove(component);
+                });
+            }
+        }
+    
+        // Bước 2: Di chuyển vào nhân với setByX cố định như code mẫu
+        TranslateTransition enterNucleus = new TranslateTransition(Duration.seconds(1.5), covid);
+        enterNucleus.setByX(80);
+        enterNucleus.setDelay(Duration.seconds(1));
+    
+        enterNucleus.setOnFinished(e -> {
+            covid.attackNucleus(getCell(), covid);
         });
-        
-        t3.play();
+    
+        enterNucleus.play();
     }
 }

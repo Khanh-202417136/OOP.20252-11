@@ -39,6 +39,10 @@ public class InfectionProcessController {
     @FXML protected Button step2Btn;             
     @FXML protected Button step3Btn;             
     @FXML protected TextArea descriptionArea;    
+    protected HostCell getCell() { 
+        return this.cell; 
+    }
+
 
     public InfectionProcessController(Virus virus) {
         this.virus = virus;
@@ -65,14 +69,12 @@ public class InfectionProcessController {
         }
 
         descriptionArea.setEditable(false); 
-        descriptionArea.setText("Click 'Step 1' to start the infection simulation process."); 
-
-        virus.setLayoutX(50);
-        virus.setLayoutY(200);
+        descriptionArea.setText("Click 'Step 1' to start the infection simulation process.");
+        virus.setLayoutX(50); // Tiến sang phải nhiều hơn
+        virus.setLayoutY(200); // Giữ nguyên chiều cao
         
-        cell.setLayoutX(600);
+        cell.setLayoutX(500);
         cell.setLayoutY(100);
-
         simulationPane.getChildren().addAll(cell, virus);
 
         virusAnimation = new TranslateTransition();
@@ -104,9 +106,7 @@ public class InfectionProcessController {
             virusAnimation.setByX(targetX);
             virusAnimation.setByY(targetY);
             
-            virusAnimation.setOnFinished(e -> {
-                cell.getMembrane().setInfectionState(1);
-            });
+          
             
             virusAnimation.play();
             isStep1Done = true;

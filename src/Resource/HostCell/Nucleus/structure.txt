@@ -1,0 +1,1 @@
+A round structure inside the cell that contains the cell’s genetic information

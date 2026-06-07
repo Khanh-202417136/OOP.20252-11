@@ -23,12 +23,8 @@ public class Main extends Application {
             
             // Tạo không gian hiển thị (Scene)
             Scene scene = new Scene(root);
-            
-            // Cài đặt tiêu đề khung cửa sổ ứng dụng
             primaryStage.setTitle("VIRUS SIMULATION - OOP MINIPROJECT");
             primaryStage.setScene(scene);
-            
-            // Khóa không cho kéo giãn vỡ giao diện
             primaryStage.setResizable(false); 
             
             // Bật cửa sổ lên

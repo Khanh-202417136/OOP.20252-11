@@ -26,8 +26,8 @@ public class VirusElement extends ImageView {
         this.img = this.getImage();
         
         // Setup kích thước mặc định cho ảnh bộ phận
-        this.setFitWidth(300);
-        this.setFitHeight(200);
+        this.setFitWidth(170);
+        this.setFitHeight(120);
     }
     
     public static VirusElement createVirusComponent(String folderName) {

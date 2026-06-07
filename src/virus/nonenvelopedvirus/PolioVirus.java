@@ -1,7 +1,9 @@
 package virus.nonenvelopedvirus;
 import java.util.HashMap;
+
+import virus.Vesicle;
 import virus.VirusElement;
-public class PolioVirus extends NonEnvelopedVirus {
+public class PolioVirus extends NonEnvelopedVirus implements Vesicle {
     private VirusElement vp1;
     private VirusElement vp2;
     private VirusElement vp3;

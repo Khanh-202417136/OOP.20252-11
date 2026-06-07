@@ -19,7 +19,7 @@
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </padding>
          <children>
-            <Button alignment="CENTER" mnemonicParsing="false" prefHeight="27.0" prefWidth="119.0" style="-fx-background-color: grey;" text=" Back ">
+            <Button alignment="CENTER" mnemonicParsing="false" onAction="#backBtnPressed" prefHeight="27.0" prefWidth="119.0" style="-fx-background-color: grey;" text=" Back ">
                <HBox.margin>
                   <Insets top="5.0" />
                </HBox.margin>
@@ -39,20 +39,20 @@
                <children>
                   <VBox alignment="TOP_CENTER" prefHeight="150.0" prefWidth="346.0" spacing="15.0">
                      <children>
-                        <Label style="-fx-background-color: #7C3AED; -fx-background-radius: 20; -fx-text-fill: white; -fx-padding: 6 20;" text="VIrus Type" />
-                        <Label alignment="TOP_CENTER" contentDisplay="CENTER" text="Tên Virus" textAlignment="CENTER" textFill="#5b21b6">
+                        <Label fx:id="virusTypeLabel" style="-fx-background-color: #7C3AED; -fx-background-radius: 20; -fx-text-fill: white; -fx-padding: 6 20;" text="VIrus Type" />
+                        <Label fx:id="virusNameLabel" alignment="TOP_CENTER" contentDisplay="CENTER" text="Tên Virus" textAlignment="CENTER" textFill="#5b21b6">
                            <font>
                               <Font name="System Bold" size="32.0" />
                            </font>
                         </Label>
-                        <TextArea editable="false" prefHeight="53.0" prefWidth="346.0" text="Name:" wrapText="true" />
-                        <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" text="Structure:" wrapText="true" />
-                        <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" text="Function:" wrapText="true" />
+                        <TextArea fx:id="nameArea" editable="false" prefHeight="53.0" prefWidth="346.0" text="Name:" wrapText="true" />
+                        <TextArea fx:id="structureArea" editable="false" prefHeight="200.0" prefWidth="200.0" text="Structure:" wrapText="true" />
+                        <TextArea fx:id="functionArea" editable="false" prefHeight="200.0" prefWidth="200.0" text="Function:" wrapText="true" />
                      </children>
                   </VBox>
                   <StackPane prefHeight="387.0" prefWidth="448.0" style="-fx-background-color: #F3F4F6; -fx-background-radius: 15;">
                      <children>
-                        <ImageView fitHeight="405.0" fitWidth="452.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="imgView" fitHeight="405.0" fitWidth="452.0" pickOnBounds="true" preserveRatio="true">
                            <StackPane.margin>
                               <Insets top="10.0" />
                            </StackPane.margin>
@@ -75,18 +75,14 @@
                   <Font name="System Bold" size="14.0" />
                </font>
                <content>
-                  <HBox alignment="CENTER" prefHeight="117.0" prefWidth="934.0" spacing="30.0">
-                     <children>
-                        <Button alignment="TOP_CENTER" mnemonicParsing="false" text="Tên Virus" />
-                     </children>
-                  </HBox>
+                  <HBox fx:id="componentButtonBox" alignment="CENTER" prefHeight="117.0" prefWidth="934.0" spacing="30.0" />
                </content>
             </TitledPane>
          </children>
       </VBox>
    </center>
    <bottom>
-      <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="237.0" text="Show infection process" BorderPane.alignment="CENTER">
+      <Button mnemonicParsing="false" onAction="#showInfectionBtnPressed" prefHeight="25.0" prefWidth="237.0" text="Show infection process" BorderPane.alignment="CENTER">
          <font>
             <Font size="18.0" />
          </font>

@@ -8,7 +8,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <HBox alignment="CENTER" prefHeight="52.0" prefWidth="650.0" BorderPane.alignment="CENTER">
@@ -20,7 +19,7 @@
    <center>
       <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <ImageView fitHeight="360.0" fitWidth="600.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="helpImageView" fitHeight="360.0" fitWidth="600.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </StackPane>
    </center>
@@ -28,7 +27,7 @@
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0" BorderPane.alignment="CENTER">
          <children>
             <Button fx:id="btnPrev" mnemonicParsing="false" onAction="#handleLeft" text="&lt;-" />
-            <Label text="1/5" />
+            <Label fx:id="helpPageLabel" text="1/5" />
             <Button fx:id="btnNext" mnemonicParsing="false" onAction="#handleNext" text="-&gt;" />
          </children>
          <padding>

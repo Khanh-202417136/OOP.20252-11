@@ -14,6 +14,7 @@ public abstract class EnvelopedVirus extends Virus {
     }
     public void attackNucleus(HostCell cell, Virus virus){
         cell.getChildren().add(virus);
+        cell.getNucleus().setInfectionState(2);
     }
     public VirusElement getLipidBilayer(){
         return lipidBilayer;

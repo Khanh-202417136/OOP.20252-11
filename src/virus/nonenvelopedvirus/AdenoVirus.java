@@ -1,8 +1,10 @@
 package virus.nonenvelopedvirus;
 import java.util.HashMap;
+
+import virus.Vesicle;
 import virus.VirusElement;
 
-public class AdenoVirus extends NonEnvelopedVirus {
+public class AdenoVirus extends NonEnvelopedVirus implements Vesicle{
     private VirusElement pentonBase;
     private VirusElement hexon;
     private VirusElement fiber;

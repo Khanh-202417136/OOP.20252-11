@@ -1,9 +1,10 @@
 package virus;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.InputStream;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -13,36 +14,57 @@ public class VirusElement extends ImageView {
     private final String function;
     private final Image img;
    
-    private static final String RESOURCE_BASE_PATH = "Resource/Virus/";
-    public VirusElement(String name, String structure, String function, String imagePath){
-        super(new Image(imagePath));
+    private static final String RESOURCE_BASE_PATH = "VirusData/";
+    
+    public VirusElement(String name, String structure, String function, String imagePath) {
+        super(imagePath != null ? new Image(imagePath) : null);
         this.name = name;
         this.structure = structure;
         this.function = function;
         this.img = this.getImage();
-        this.setFitWidth(300);
-        this.setFitHeight(200);
+        
+        this.setFitWidth(170);
+        this.setFitHeight(120);
     }
-    public static VirusElement createVirusComponent(String folderName) throws IOException{
-        Path folderPath = Paths.get(RESOURCE_BASE_PATH, folderName);
-        Path namePath = folderPath.resolve("name.txt");
-        Path structurePath = folderPath.resolve("structure.txt");
-        Path functionPath = folderPath.resolve("function.txt");
-        Path imgPath = folderPath.resolve("image.png");
+    
+    public static VirusElement createVirusComponent(String folderName) {
+        String basePath = RESOURCE_BASE_PATH + folderName + "/";
 
-        String nameData = Files.exists(namePath) ? Files.readString(namePath) : null;
-        String structureData = Files.exists(structurePath) ? Files.readString(structurePath) : null;
-        String functionData = Files.exists(functionPath) ? Files.readString(functionPath) : null;
-        String imgUri = imgPath.toUri().toString();
+        String nameData = readTextResource(basePath + "name.txt");
+        String structureData = readTextResource(basePath + "structure.txt");
+        String functionData = readTextResource(basePath + "function.txt");
+
+        URL imgUrl = VirusElement.class.getClassLoader().getResource(basePath + "image.png");
+        String imgUri = (imgUrl != null) ? imgUrl.toExternalForm() : null;
+        
+        if (imgUri == null) {
+            System.out.println("CẢNH BÁO [VirusElement]: Không tìm thấy ảnh tại đường dẫn -> " + basePath + "image.png");
+        }
+
         return new VirusElement(nameData, structureData, functionData, imgUri);
     }
-    public Image getImg(){
+    
+    private static String readTextResource(String filePath) {
+        try (InputStream is = VirusElement.class.getClassLoader().getResourceAsStream(filePath)) {
+            if (is != null) {
+                return new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null; 
+    }
+    
+    public Image getImg() {
         return this.img;
     }
-    public String getName(){
+    
+    public String getName() {
         return this.name;
     }
-    public String toString(){
-        return String.format("Name: %s\nStructure: %s\nFunction: %s\n",this.name,this.structure, this.function);
+    
+    @Override
+    public String toString() {
+        return String.format("Name: %s\nStructure: %s\nFunction: %s\n", this.name, this.structure, this.function);
     }
 }

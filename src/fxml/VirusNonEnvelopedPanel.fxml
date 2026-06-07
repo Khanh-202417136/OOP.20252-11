@@ -13,14 +13,14 @@
    <children>
       <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0" spacing="15.0">
          <children>
-            <ImageView fx:id="imgEnveloped" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-            <Button fx:id="btnNonEnvelopeVirus1" mnemonicParsing="false" onAction="#handleNonEnvelopeVirus1" prefHeight="40.0" prefWidth="150.0" text="NonEnvelopeVirus1" />
+            <ImageView fx:id="imgNonEnvelope1" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+            <Button mnemonicParsing="false" onAction="#handleNonAdeno" prefHeight="40.0" prefWidth="150.0" text="Adenovirus" />
          </children>
       </VBox>
-      <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0">
+      <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0" spacing="15.0">
          <children>
-            <ImageView fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-            <Button fx:id="btnNonEnvelopeVirus2" mnemonicParsing="false" onAction="#handleNonEnvelopeVirus2" prefHeight="40.0" prefWidth="150.0" text="NonEnvelopVirus2" />
+            <ImageView fx:id="imgNonEnvelope2" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+            <Button mnemonicParsing="false" onAction="#handlePolio" prefHeight="40.0" prefWidth="150.0" text="Poliovirus" />
          </children>
       </VBox>
    </children>

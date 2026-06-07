@@ -14,7 +14,7 @@
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="40.0" style="-fx-border-width: 0 0 2 0; -fx-border-color: pink;" BorderPane.alignment="CENTER">
          <children>
-            <Button alignment="TOP_LEFT" mnemonicParsing="false" text="Back to info">
+            <Button fx:id="backToInfoBtn" onAction="#backToInfoBtnPressed" alignment="TOP_LEFT" mnemonicParsing="false" text="Back to info">
                <HBox.margin>
                   <Insets left="30.0" />
                </HBox.margin>
@@ -28,7 +28,7 @@
       </HBox>
    </top>
    <bottom>
-      <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="271.0" text="Back to MainScreen" BorderPane.alignment="CENTER">
+      <Button fx:id="backToMainMenuBtn" onAction="#backToMainMenuBtnPressed" mnemonicParsing="false" prefHeight="32.0" prefWidth="271.0" text="Back to MainScreen" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="20.0" top="20.0" />
          </BorderPane.margin>
@@ -37,25 +37,26 @@
    <center>
       <VBox prefHeight="676.0" prefWidth="982.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <AnchorPane prefHeight="541.0" prefWidth="982.0" style="-fx-background-color: orange;">
+            <AnchorPane fx:id="simulationPane" prefHeight="541.0" prefWidth="982.0" style="-fx-background-color: orange;">
                <VBox.margin>
                   <Insets left="10.0" right="10.0" />
-               </VBox.margin></AnchorPane>
+               </VBox.margin>
+            </AnchorPane>
             <HBox prefHeight="133.0" prefWidth="964.0" spacing="70.0">
                <children>
                   <HBox alignment="CENTER" prefHeight="105.0" prefWidth="356.0" spacing="30.0" style="-fx-background-radius: 15; -fx-background-color: purple;">
                      <children>
-                        <Button mnemonicParsing="false" text="Step 1">
+                        <Button fx:id="step1Btn" onAction="#step1BtnPressed" mnemonicParsing="false" text="Step 1">
                            <font>
                               <Font size="17.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" text="Step 2">
+                        <Button fx:id="step2Btn" onAction="#step2BtnPressed" mnemonicParsing="false" text="Step 2">
                            <font>
                               <Font size="17.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" text="Step 3">
+                        <Button fx:id="step3Btn" onAction="#step3BtnPressed" mnemonicParsing="false" text="Step 3">
                            <font>
                               <Font size="17.0" />
                            </font>
@@ -65,7 +66,7 @@
                         <Insets left="10.0" right="10.0" />
                      </HBox.margin>
                   </HBox>
-                  <TextArea prefHeight="105.0" prefWidth="498.0" style="-fx-border-radius: 15;" text="Description">
+                  <TextArea fx:id="descriptionArea" prefHeight="105.0" prefWidth="498.0" style="-fx-border-radius: 15;" text="Description">
                      <font>
                         <Font size="15.0" />
                      </font>

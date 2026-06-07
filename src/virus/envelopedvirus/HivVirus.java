@@ -3,16 +3,14 @@ package virus.envelopedvirus;
 import java.util.HashMap;
 import cell.CellElement;
 import cell.HostCell;
+import virus.Vesicle;
 import virus.VirusElement;
 
-public class HivVirus extends EnvelopedVirus {
-    // 4 thuộc tính riêng biệt bám sát theo Class Diagram của bạn
+public class HivVirus extends EnvelopedVirus implements Vesicle {
     private VirusElement tat;
     private VirusElement integrase;
     private VirusElement reverseTranscriptase;
     private VirusElement proteinMatrix;
-
-    // Constructor nhận đầy đủ các tham số từ cha đến con
     public HivVirus(String name, String image, VirusElement acidNucleic, VirusElement capsid, 
                     VirusElement lipidBilayer, VirusElement glycoProtein, 
                     VirusElement tat, VirusElement integrase, 
@@ -26,15 +24,13 @@ public class HivVirus extends EnvelopedVirus {
     }
     @Override
     public void fusionAttack(HostCell cell) {
-        CellElement membrane = cell.getMembrane();
-        membrane.setInfectionState(1);
+        CellElement nucleus = cell.getNucleus();
+        nucleus.setInfectionState(1);
     }
     @Override
     public HashMap<String, VirusElement> getFields() {
-        // super.getFields() lúc này đã bao gồm: acidNucleic, capsid, lipidBilayer, glycoProtein
         HashMap<String, VirusElement> fieldValues = super.getFields();
 
-        // Bạn CHỈ CẦN ném thêm 4 thuộc tính đặc trưng của riêng con HIV vào đây thôi
         fieldValues.put("tat", this.tat);
         fieldValues.put("integrase", this.integrase);
         fieldValues.put("reverseTranscriptase", this.reverseTranscriptase);
@@ -42,7 +38,6 @@ public class HivVirus extends EnvelopedVirus {
 
         return fieldValues;
     }
-
     public VirusElement getTat() {
         return tat;
     }

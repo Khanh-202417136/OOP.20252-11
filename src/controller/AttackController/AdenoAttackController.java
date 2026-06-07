@@ -46,7 +46,7 @@ public class AdenoAttackController extends InfectionProcessController {
             }
 
             TranslateTransition movePartial = new TranslateTransition(Duration.seconds(1.5), adeno);
-            movePartial.setByX(getCell().getLayoutX() - adeno.getLayoutX() - 200);
+            movePartial.setByX(getCell().getLayoutX() - adeno.getLayoutX() - 150);
             movePartial.setByY(getCell().getLayoutY() - adeno.getLayoutY() + 100);
             adeno.penetrationAttack(getCell());
 

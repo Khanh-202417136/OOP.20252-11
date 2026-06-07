@@ -9,13 +9,15 @@ public class HostCell extends StackPane {
         super();
         this.nucleus = nucleus;
         this.membrane = membrane;
-        this.setPrefSize(490, 490);
-        this.setMinSize(490, 490);
-        this.setMaxSize(490, 490);
-        membrane.setScaleX(1.6);
-        membrane.setScaleY(1.6);
-        nucleus.setScaleX(0.5);
-        nucleus.setScaleY(0.5);
+        this.setPrefSize(170, 120);
+
+        membrane.setScaleX(1.2);
+        membrane.setScaleY(1.2);
+        nucleus.setScaleX(0.2);
+        nucleus.setScaleY(0.2);
+        this.setPickOnBounds(false);//
+        membrane.setMouseTransparent(true);//
+        nucleus.setMouseTransparent(true);//
         this.getChildren().addAll(membrane, nucleus);
     }
     public static HostCell createCell() {

@@ -1,1 +1,0 @@
-Represents a structural capsid protein on the viral surface.

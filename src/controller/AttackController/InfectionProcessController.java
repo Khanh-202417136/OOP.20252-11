@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import virus.Virus;
 import virus.VirusElement;
+import virus.VirusFactory;
 import controller.VirusInformationController;
 import controller.MainMenuController;
 
@@ -135,9 +136,9 @@ public class InfectionProcessController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/VirusInformation.fxml"));
         
-        VirusInformationController controller = new VirusInformationController(this.virus);
+        Virus freshVirus = VirusFactory.create(this.virus.getName());
+        VirusInformationController controller = new VirusInformationController(freshVirus);
         loader.setController(controller);
-        
         Parent root = loader.load();
         stage.setTitle("VIRUS INFORMATION");
         stage.setScene(new Scene(root));

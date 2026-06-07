@@ -16,9 +16,7 @@ public class CellElement extends ImageView {
         this.infectedImg = infectedImg;
         this.setImage(this.uninfectedImg);
     }
-
     public static CellElement createCellElement(String folderName) {
-        // Dùng đường dẫn tương đối từ Classpath (ví dụ: "Cell/Membrane/")
         String basePath = folderName + "/";
         ClassLoader loader = CellElement.class.getClassLoader();
 

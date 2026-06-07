@@ -1,0 +1,85 @@
+package controller.AttackController;
+
+import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
+import javafx.animation.TranslateTransition;
+import javafx.application.Platform;
+import javafx.util.Duration;
+import virus.Virus;
+import virus.VirusElement;
+import virus.nonenvelopedvirus.PolioVirus;
+
+public class PolioAttackController extends InfectionProcessController {
+
+    private PolioVirus polio;
+    private VirusElement vesicle;
+
+    public PolioAttackController(Virus virus) {
+        super(virus);
+        if (virus instanceof PolioVirus) {
+            this.polio = (PolioVirus) virus;
+        }
+    }
+    @Override
+    protected void handleStep2Animation() {
+        if (polio == null) return;
+        for (VirusElement component : polio.getFields().values()) {
+            if (!component.equals(polio.getAcidNucleic())) {
+                FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.5), component);
+                fadeOut.setFromValue(1.0);
+                fadeOut.setToValue(0.0);
+                fadeOut.play();
+                fadeOut.setOnFinished(e -> {
+                    Platform.runLater(() -> polio.getChildren().remove(component));
+                });
+            }
+        }
+
+        PauseTransition makeVesicle = new PauseTransition(Duration.seconds(0.6));
+        makeVesicle.setOnFinished(e -> {
+            vesicle = polio.setVesicle(polio, 150, 120);
+            if (vesicle != null) {
+                vesicle.setVisible(true);
+                vesicle.setOpacity(1.0);
+            }
+
+            TranslateTransition movePartial = new TranslateTransition(Duration.seconds(1.5), polio);
+            movePartial.setByX(getCell().getLayoutX() - polio.getLayoutX() - 200);
+            movePartial.setByY(getCell().getLayoutY() - polio.getLayoutY() + 100);
+            polio.penetrationAttack(getCell());
+            movePartial.play();
+        });
+        makeVesicle.play();
+    }
+
+    @Override
+    protected void handleStep3Animation() {
+        if (polio == null) return;
+        if (vesicle != null) {
+            FadeTransition fadeVesicle = new FadeTransition(Duration.seconds(0.5), vesicle);
+            fadeVesicle.setFromValue(1.0);
+            fadeVesicle.setToValue(0.0);
+            fadeVesicle.play();
+            fadeVesicle.setOnFinished(e -> {
+                Platform.runLater(() -> polio.getChildren().remove(vesicle));
+            });
+        }
+
+        PauseTransition waitFade = new PauseTransition(Duration.seconds(0.6));
+        waitFade.setOnFinished(e -> {
+
+            TranslateTransition moveToCellMembrane = new TranslateTransition(Duration.seconds(1.5), polio);
+            moveToCellMembrane.setByX(80);
+            moveToCellMembrane.setOnFinished(ev -> {
+                PauseTransition waitAttack = new PauseTransition(Duration.seconds(1.5));
+                waitAttack.setOnFinished(ev2 -> {
+                    polio.attackNucleus(getCell(), polio);   
+                });
+                waitAttack.play();
+            });
+
+            moveToCellMembrane.play();
+        });
+        waitFade.play();
+    }
+}

@@ -3,6 +3,11 @@ package controller;
 import java.io.IOException;
 import java.util.HashMap;
 
+import controller.AttackController.AdenoAttackController;
+import controller.AttackController.CovidAttackController;
+import controller.AttackController.HIVAttackController;
+import controller.AttackController.InfectionProcessController;
+import controller.AttackController.PolioAttackController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -44,12 +49,10 @@ public class VirusInformationController {
         virusNameLabel.setText(virus.getName());
         componentButtonBox.getChildren().clear();
 
-        // --- 1. NÚT OVERVIEW (TỔNG QUAN) ---
         Button defaultBtn = new Button("Overview");
         defaultBtn.setStyle("-fx-background-color: #7C3AED; -fx-text-fill: white; -fx-background-radius: 10;");
         
         defaultBtn.setOnAction(e -> {
-            // Nạp ảnh tổng quan an toàn qua hàm hỗ trợ chống lỗi đường dẫn
             imgView.setImage(readOverviewImage());
             
             String componentNames = String.join(", ", virusElementMap.keySet());
@@ -60,7 +63,6 @@ public class VirusInformationController {
         
         componentButtonBox.getChildren().add(defaultBtn);
 
-        // --- 2. CÁC NÚT BỘ PHẬN (COMPONENTS) ---
         for (String componentName : virusElementMap.keySet()) {
             Button compBtn = new Button(componentName);
             compBtn.setStyle("-fx-background-radius: 10;");
@@ -68,9 +70,7 @@ public class VirusInformationController {
             compBtn.setOnAction(e -> {
                 VirusElement compData = virusElementMap.get(componentName);
                 if (compData != null) {
-                    // ĐÃ CẬP NHẬT: Tự động nạp ảnh động bằng ClassLoader Stream từ thư mục VirusData mới
-                    imgView.setImage(readComponentImage(componentName));
-                    
+                    imgView.setImage(readComponentImage(componentName)); 
                     nameArea.setText(readComponentFile(componentName, "name.txt"));
                     structureArea.setText(readComponentFile(componentName, "structure.txt"));
                     functionArea.setText(readComponentFile(componentName, "function.txt"));
@@ -80,11 +80,9 @@ public class VirusInformationController {
             componentButtonBox.getChildren().add(compBtn);
         }
 
-        // Tự động kích hoạt nút Overview khi mở màn hình
         defaultBtn.fire(); 
     }
 
-    // --- HÀM HỖ TRỢ: ĐỌC FILE VĂN BẢN ĐỘNG ---
     private String readComponentFile(String componentName, String fileName) {
         try {
             String virusName = virus.getName(); 
@@ -101,7 +99,6 @@ public class VirusInformationController {
         return "File not found: " + fileName;
     }
 
-    // --- HÀM HỖ TRỢ ĐẮC LỰC: NẠP ẢNH BỘ PHẬN TỪ VIRUSDATA ---
     private Image readComponentImage(String componentName) {
         try {
             String virusName = virus.getName();
@@ -115,18 +112,16 @@ public class VirusInformationController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return null; // Trả về null nếu không thấy ảnh để tránh sập app
+        return null; 
     }
 
-    // --- HÀM HỖ TRỢ: NẠP ẢNH TỔNG QUAN VIRUS AN TOÀN ---
     private Image readOverviewImage() {
         if (virus.getImg() != null) {
             return virus.getImg();
         }
-        // Phương án dự phòng nếu hàm getImg() gốc bị lỗi định dạng URL trên một số máy
         try {
             String name = virus.getName().toLowerCase();
-            if (name.equals("covid")) name = "covid19"; // Đồng bộ với preview_covid19.png
+            if (name.equals("covid")) name = "covid19"; 
             String resourcePath = "virus_preview_images/preview_" + name + ".png";
             
             java.io.InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);
@@ -139,7 +134,6 @@ public class VirusInformationController {
         return null;
     }
 
-    // --- ĐIỀU HƯỚNG MÀN HÌNH QUAY LẠI ---
     @FXML
     void backBtnPressed(ActionEvent event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -158,8 +152,6 @@ public class VirusInformationController {
     void showInfectionBtnPressed(ActionEvent event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/InfectionProcess.fxml"));
-        
-        // Factory: chọn đúng controller theo tên virus
         InfectionProcessController controller = createAttackController(this.virus);
         loader.setController(controller);
         
@@ -168,12 +160,14 @@ public class VirusInformationController {
         stage.setScene(new Scene(root));
         stage.show();
     }
-
     private InfectionProcessController createAttackController(Virus virus) {
         switch (virus.getName()) {
-            case "Covid":   return new CovidAttackProcessController(virus);
-         
+            case "Covid":   return new CovidAttackController(virus);
+            case "HIV":   return new HIVAttackController(virus); 
+            case "Adeno": return new AdenoAttackController(virus);
+            case "Polio": return new PolioAttackController(virus);
             default:        return new InfectionProcessController(virus);
+
         }
     }
 }

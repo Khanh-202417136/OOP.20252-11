@@ -1,4 +1,4 @@
-package controller;
+package controller.AttackController;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,6 +19,10 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import virus.Virus;
 import virus.VirusElement;
+import controller.VirusInformationController;
+import controller.MainMenuController;
+
+
 
 public class InfectionProcessController {
 
@@ -53,15 +57,11 @@ public class InfectionProcessController {
     public void initialize() {
         try {
             cell = HostCell.createCell();
-            
-            // Thiết lập tế bào ở trạng thái 0 (uninfected)
             cell.getMembrane().setInfectionState(0);
             cell.getNucleus().setInfectionState(0); 
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-        // Bật hiển thị (visible) lại toàn bộ các thành phần của virus
         if (virus != null && virus.getFields() != null) {
             for (VirusElement component : virus.getFields().values()) {
                 component.setVisible(true);
@@ -70,10 +70,10 @@ public class InfectionProcessController {
 
         descriptionArea.setEditable(false); 
         descriptionArea.setText("Click 'Step 1' to start the infection simulation process.");
-        virus.setLayoutX(50); // Tiến sang phải nhiều hơn
-        virus.setLayoutY(200); // Giữ nguyên chiều cao
+        virus.setLayoutX(50); 
+        virus.setLayoutY(200); 
         
-        cell.setLayoutX(500);
+        cell.setLayoutX(400);
         cell.setLayoutY(100);
         simulationPane.getChildren().addAll(cell, virus);
 
@@ -82,7 +82,6 @@ public class InfectionProcessController {
         virusAnimation.setDuration(Duration.seconds(2.5));
     }
 
-    // --- ĐÃ SỬA: Dùng dấu "/" để vào đúng thư mục AttackProcess ---
     protected String readStepDescription(String stepFileName) {
         String resourcePath = "AttackProcess/" + virusFolderName + "/" + stepFileName;
         try (InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
@@ -99,15 +98,10 @@ public class InfectionProcessController {
     void step1BtnPressed(ActionEvent event) {
         if (!isStep1Done) {
             descriptionArea.setText(readStepDescription("Step1.txt"));
-            
-            double targetX = cell.getLayoutX() - virus.getLayoutX() - 150;
-            double targetY = cell.getLayoutY() - virus.getLayoutY() + 50;
-            
+            double targetX = cell.getLayoutX() - virus.getLayoutX() -150;
+            double targetY = cell.getLayoutY() - virus.getLayoutY() + 200;
             virusAnimation.setByX(targetX);
             virusAnimation.setByY(targetY);
-            
-          
-            
             virusAnimation.play();
             isStep1Done = true;
         }

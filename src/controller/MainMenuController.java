@@ -196,7 +196,7 @@ public class MainMenuController {
     }
 
     // =========================
-    // PREVIEW IMAGE LOADERS (Đã sửa cho khớp với thư mục virus_preview_images của bạn)
+    // PREVIEW IMAGE LOADERS 
     // =========================
 
     private void loadEnvelopedPreviewImages() {

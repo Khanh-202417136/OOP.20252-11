@@ -12,22 +12,17 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         try {
             String mainFxmlPath = "/fxml/MainMenuFrame.fxml"; 
-            
-            // Khởi tạo loader nạp file giao diện
             FXMLLoader loader = new FXMLLoader(getClass().getResource(mainFxmlPath));
             
-            // ĐÃ SỬA: Bỏ dấu // ở đầu dòng này để kích hoạt gán bộ điều khiển xử lý sự kiện
             loader.setController(new MainMenuController());
             
             Parent root = loader.load();
             
-            // Tạo không gian hiển thị (Scene)
             Scene scene = new Scene(root);
             primaryStage.setTitle("VIRUS SIMULATION - OOP MINIPROJECT");
             primaryStage.setScene(scene);
             primaryStage.setResizable(false); 
             
-            // Bật cửa sổ lên
             primaryStage.show();
             
         } catch(Exception e) {
@@ -36,7 +31,6 @@ public class Main extends Application {
     }
     
     public static void main(String[] args) {
-        // Khởi động ứng dụng JavaFX
         launch(args);
     }
 }

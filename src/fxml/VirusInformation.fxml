@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TitledPane?>
@@ -12,83 +11,88 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="808.0" prefWidth="936.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-   <top>
-      <HBox spacing="20.0" style="-fx-background-color: white; -fx-border-color: red; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER_LEFT">
-         <padding>
-            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-         </padding>
-         <children>
-            <Button alignment="CENTER" mnemonicParsing="false" onAction="#backBtnPressed" prefHeight="27.0" prefWidth="119.0" style="-fx-background-color: grey;" text=" Back ">
-               <HBox.margin>
-                  <Insets top="5.0" />
-               </HBox.margin>
-            </Button>
-            <Label alignment="CENTER" prefHeight="55.0" prefWidth="756.0" text="Virus Information" textAlignment="CENTER">
-               <font>
-                  <Font name="Arial" size="30.0" />
-               </font>
-            </Label>
-         </children>
-      </HBox>
-   </top>
-   <center>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="50.0" BorderPane.alignment="CENTER">
-         <children>
-            <HBox prefHeight="441.0" prefWidth="936.0" spacing="80.0">
-               <children>
-                  <VBox alignment="TOP_CENTER" prefHeight="150.0" prefWidth="346.0" spacing="15.0">
-                     <children>
-                        <Label fx:id="virusTypeLabel" style="-fx-background-color: #7C3AED; -fx-background-radius: 20; -fx-text-fill: white; -fx-padding: 6 20;" text="VIrus Type" />
-                        <Label fx:id="virusNameLabel" alignment="TOP_CENTER" contentDisplay="CENTER" text="Tên Virus" textAlignment="CENTER" textFill="#5b21b6">
-                           <font>
-                              <Font name="System Bold" size="32.0" />
-                           </font>
-                        </Label>
-                        <TextArea fx:id="nameArea" editable="false" prefHeight="53.0" prefWidth="346.0" text="Name:" wrapText="true" />
-                        <TextArea fx:id="structureArea" editable="false" prefHeight="200.0" prefWidth="200.0" text="Structure:" wrapText="true" />
-                        <TextArea fx:id="functionArea" editable="false" prefHeight="200.0" prefWidth="200.0" text="Function:" wrapText="true" />
-                     </children>
-                  </VBox>
-                  <StackPane prefHeight="387.0" prefWidth="448.0" style="-fx-background-color: #F3F4F6; -fx-background-radius: 15;">
-                     <children>
-                        <ImageView fx:id="imgView" fitHeight="405.0" fitWidth="452.0" pickOnBounds="true" preserveRatio="true">
-                           <StackPane.margin>
-                              <Insets top="10.0" />
-                           </StackPane.margin>
-                        </ImageView>
-                     </children>
-                     <HBox.margin>
-                        <Insets bottom="10.0" top="10.0" />
-                     </HBox.margin>
-                  </StackPane>
-               </children>
+<StackPane prefHeight="808.0" prefWidth="936.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <ImageView fx:id="infoBackgroundImage" fitHeight="808.0" fitWidth="936.0" mouseTransparent="true" preserveRatio="false" />
+      <BorderPane prefHeight="808.0" prefWidth="936.0">
+         <top>
+            <HBox spacing="20.0" style="-fx-background-color: rgba(255,255,255,0.72); -fx-border-color: #f97316; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER_LEFT">
                <padding>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </padding>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
+               <children>
+                  <ImageView fx:id="backImage" fitHeight="42.0" fitWidth="132.0" onMouseClicked="#backImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+                     <HBox.margin>
+                        <Insets top="5.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label alignment="CENTER" prefHeight="55.0" prefWidth="756.0" text="Virus Information" textAlignment="CENTER" textFill="#1f2937">
+                     <font>
+                        <Font name="Arial" size="30.0" />
+                     </font>
+                  </Label>
+               </children>
             </HBox>
-            <TitledPane prefHeight="200.0" prefWidth="936.0" style="-fx-border-width: 1 0 0 0; -fx-border-color: red; -fx-text-fill: #1F2937;" text="Structure &amp; Component">
-               <font>
-                  <Font name="System Bold" size="14.0" />
-               </font>
-               <content>
-                  <HBox fx:id="componentButtonBox" alignment="CENTER" prefHeight="117.0" prefWidth="934.0" spacing="30.0" />
-               </content>
-            </TitledPane>
-         </children>
-      </VBox>
-   </center>
-   <bottom>
-      <Button mnemonicParsing="false" onAction="#showInfectionBtnPressed" prefHeight="25.0" prefWidth="237.0" text="Show infection process" BorderPane.alignment="CENTER">
-         <font>
-            <Font size="18.0" />
-         </font>
-         <BorderPane.margin>
-            <Insets bottom="20.0" top="20.0" />
-         </BorderPane.margin>
-      </Button>
-   </bottom>
-</BorderPane>
+         </top>
+         <center>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="50.0" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox prefHeight="441.0" prefWidth="936.0" spacing="80.0">
+                     <children>
+                        <VBox alignment="TOP_CENTER" prefHeight="150.0" prefWidth="346.0" spacing="15.0">
+                           <children>
+                              <Label fx:id="virusTypeLabel" style="-fx-background-color: #7C3AED; -fx-background-radius: 20; -fx-text-fill: white; -fx-padding: 6 20;" text="Virus Type" />
+                              <Label fx:id="virusNameLabel" alignment="TOP_CENTER" contentDisplay="CENTER" text="Virus Name" textAlignment="CENTER" textFill="#5b21b6">
+                                 <font>
+                                    <Font name="System Bold" size="32.0" />
+                                 </font>
+                              </Label>
+                              <TextArea fx:id="nameArea" editable="false" prefHeight="53.0" prefWidth="346.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Name:" wrapText="true" />
+                              <TextArea fx:id="structureArea" editable="false" prefHeight="200.0" prefWidth="200.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Structure:" wrapText="true" />
+                              <TextArea fx:id="functionArea" editable="false" prefHeight="200.0" prefWidth="200.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Function:" wrapText="true" />
+                           </children>
+                        </VBox>
+                        <StackPane prefHeight="387.0" prefWidth="448.0" style="-fx-background-color: rgba(255,255,255,0.78); -fx-background-radius: 15; -fx-border-color: #bfdbfe; -fx-border-radius: 15;">
+                           <children>
+                              <ImageView fx:id="imgView" fitHeight="405.0" fitWidth="452.0" pickOnBounds="true" preserveRatio="true">
+                                 <StackPane.margin>
+                                    <Insets top="10.0" />
+                                 </StackPane.margin>
+                              </ImageView>
+                           </children>
+                           <HBox.margin>
+                              <Insets bottom="10.0" top="10.0" />
+                           </HBox.margin>
+                        </StackPane>
+                     </children>
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </HBox>
+                  <TitledPane prefHeight="200.0" prefWidth="936.0" style="-fx-border-width: 1 0 0 0; -fx-border-color: #f97316; -fx-text-fill: #1F2937;" text="Structure &amp; Component">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <content>
+                        <HBox fx:id="componentButtonBox" alignment="CENTER" prefHeight="117.0" prefWidth="934.0" spacing="30.0" />
+                     </content>
+                  </TitledPane>
+               </children>
+            </VBox>
+         </center>
+         <bottom>
+            <StackPane prefHeight="82.0" prefWidth="936.0" BorderPane.alignment="CENTER">
+               <children>
+                  <ImageView fx:id="showInfectionImage" fitHeight="62.0" fitWidth="280.0" onMouseClicked="#showInfectionImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" />
+               </children>
+               <BorderPane.margin>
+                  <Insets bottom="15.0" top="15.0" />
+               </BorderPane.margin>
+            </StackPane>
+         </bottom>
+      </BorderPane>
+   </children>
+</StackPane>

@@ -1,6 +1,7 @@
 package controller;
 
 import java.io.IOException;
+import java.net.URL;
 import java.util.HashMap;
 
 import controller.AttackController.AdenoAttackController;
@@ -9,6 +10,7 @@ import controller.AttackController.HIVAttackController;
 import controller.AttackController.InfectionProcessController;
 import controller.AttackController.PolioAttackController;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -19,6 +21,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
@@ -30,64 +33,69 @@ public class VirusInformationController {
     private Virus virus;
     private HashMap<String, VirusElement> virusElementMap;
 
-    @FXML private Label virusTypeLabel;    
-    @FXML private Label virusNameLabel;    
-    @FXML private TextArea nameArea;       
-    @FXML private TextArea structureArea;  
-    @FXML private TextArea functionArea;   
-    @FXML private ImageView imgView;       
-    @FXML private HBox componentButtonBox; 
+    @FXML private Label virusTypeLabel;
+    @FXML private Label virusNameLabel;
+    @FXML private TextArea nameArea;
+    @FXML private TextArea structureArea;
+    @FXML private TextArea functionArea;
+    @FXML private ImageView imgView;
+    @FXML private ImageView infoBackgroundImage;
+    @FXML private ImageView backImage;
+    @FXML private ImageView showInfectionImage;
+    @FXML private HBox componentButtonBox;
 
     public VirusInformationController(Virus virus) {
         this.virus = virus;
-        this.virusElementMap = virus.getFields(); 
+        this.virusElementMap = virus.getFields();
     }
 
     @FXML
     public void initialize() {
+        loadScreenImages();
+
         virusTypeLabel.setText(virus.getClass().getSuperclass().getSimpleName());
         virusNameLabel.setText(virus.getName());
         componentButtonBox.getChildren().clear();
 
         Button defaultBtn = new Button("Overview");
         defaultBtn.setStyle("-fx-background-color: #7C3AED; -fx-text-fill: white; -fx-background-radius: 10;");
-        
+
         defaultBtn.setOnAction(e -> {
             imgView.setImage(readOverviewImage());
-            
+
             String componentNames = String.join(", ", virusElementMap.keySet());
             nameArea.setText(virus.getName());
-            structureArea.setText("Overview structure of " + virus.getName() + " includes:\n" + componentNames); 
-            functionArea.setText(""); 
+            structureArea.setText("Overview structure of " + virus.getName() + " includes:\n" + componentNames);
+            functionArea.setText("");
         });
-        
+
         componentButtonBox.getChildren().add(defaultBtn);
 
         for (String componentName : virusElementMap.keySet()) {
             Button compBtn = new Button(componentName);
             compBtn.setStyle("-fx-background-radius: 10;");
-            
+
             compBtn.setOnAction(e -> {
                 VirusElement compData = virusElementMap.get(componentName);
                 if (compData != null) {
-                    imgView.setImage(readComponentImage(componentName)); 
+                    imgView.setImage(readComponentImage(componentName));
                     nameArea.setText(readComponentFile(componentName, "name.txt"));
                     structureArea.setText(readComponentFile(componentName, "structure.txt"));
                     functionArea.setText(readComponentFile(componentName, "function.txt"));
                 }
             });
-            
+
             componentButtonBox.getChildren().add(compBtn);
         }
 
-        defaultBtn.fire(); 
+        defaultBtn.fire();
     }
 
     private String readComponentFile(String componentName, String fileName) {
         try {
-            String virusName = virus.getName(); 
+            String virusName = virus.getName();
             String resourcePath = "VirusData/" + virusName + "/" + componentName + "/" + fileName;
-            
+
             try (java.io.InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
                 if (is != null) {
                     return new String(is.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
@@ -102,9 +110,8 @@ public class VirusInformationController {
     private Image readComponentImage(String componentName) {
         try {
             String virusName = virus.getName();
-            // Xây dựng đường dẫn ảnh chuẩn đến thư mục VirusData mới đổi tên
             String resourcePath = "VirusData/" + virusName + "/" + componentName + "/image.png";
-            
+
             java.io.InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);
             if (is != null) {
                 return new Image(is);
@@ -112,7 +119,7 @@ public class VirusInformationController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return null; 
+        return null;
     }
 
     private Image readOverviewImage() {
@@ -121,9 +128,9 @@ public class VirusInformationController {
         }
         try {
             String name = virus.getName().toLowerCase();
-            if (name.equals("covid")) name = "covid19"; 
+            if (name.equals("covid")) name = "covid19";
             String resourcePath = "virus_preview_images/preview_" + name + ".png";
-            
+
             java.io.InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);
             if (is != null) {
                 return new Image(is);
@@ -136,12 +143,21 @@ public class VirusInformationController {
 
     @FXML
     void backBtnPressed(ActionEvent event) throws IOException {
+        showMainMenu(event);
+    }
+
+    @FXML
+    private void backImageClicked(MouseEvent event) throws IOException {
+        showMainMenu(event);
+    }
+
+    private void showMainMenu(Event event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainMenuFrame.fxml"));
-        
+
         MainMenuController controller = new MainMenuController();
         loader.setController(controller);
-        
+
         Parent root = loader.load();
         stage.setTitle("VIRUS MAIN MENU");
         stage.setScene(new Scene(root));
@@ -150,25 +166,57 @@ public class VirusInformationController {
 
     @FXML
     void showInfectionBtnPressed(ActionEvent event) throws IOException {
+        showInfectionProcess(event);
+    }
+
+    @FXML
+    private void showInfectionImageClicked(MouseEvent event) throws IOException {
+        showInfectionProcess(event);
+    }
+
+    private void showInfectionProcess(Event event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/InfectionProcess.fxml"));
         InfectionProcessController controller = createAttackController(this.virus);
         loader.setController(controller);
-        
+
         Parent root = loader.load();
         stage.setTitle("INFECTION PROCESS SIMULATION");
         stage.setScene(new Scene(root));
         stage.show();
     }
+
     private InfectionProcessController createAttackController(Virus virus) {
         switch (virus.getName()) {
-            case "Covid":   return new CovidAttackController(virus);
-            case "HIV":   return new HIVAttackController(virus); 
+            case "Covid": return new CovidAttackController(virus);
+            case "HIV": return new HIVAttackController(virus);
             case "Adeno": return new AdenoAttackController(virus);
             case "Polio": return new PolioAttackController(virus);
-            default:        return new InfectionProcessController(virus);
-
+            default: return new InfectionProcessController(virus);
         }
     }
-}
 
+    private void loadScreenImages() {
+        setImage(infoBackgroundImage, "/images/backgrounds/panel_background.png");
+        setImage(backImage, "/images/buttons/nav_back.png");
+        setImage(showInfectionImage, "/images/buttons/show_infection.png");
+    }
+
+    private void setImage(ImageView imageView, String path) {
+        if (imageView != null) {
+            imageView.setImage(loadImage(path));
+        }
+    }
+
+    private Image loadImage(String path) {
+        try {
+            URL resource = getClass().getResource(path);
+            if (resource != null) {
+                return new Image(resource.toExternalForm());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+}

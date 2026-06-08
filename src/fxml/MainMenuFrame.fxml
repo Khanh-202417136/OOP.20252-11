@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -20,21 +19,21 @@
             <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
          </padding>
          <children>
-            <Button fx:id="btnSelectType" mnemonicParsing="false" onAction="#handleSelectType" prefHeight="40.0" prefWidth="180.0" text="Virus Type Selection">
+            <ImageView fx:id="selectTypeImage" fitHeight="72.0" fitWidth="180.0" onMouseClicked="#handleSelectTypeImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
                <VBox.margin>
                   <Insets top="150.0" />
                </VBox.margin>
-            </Button>
-            <Button fx:id="btnHelp" mnemonicParsing="false" onAction="#handleHelp" prefHeight="40.0" prefWidth="180.0" text="Help">
+            </ImageView>
+            <ImageView fx:id="helpMenuImage" fitHeight="72.0" fitWidth="180.0" onMouseClicked="#handleHelpImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
                <VBox.margin>
                   <Insets top="50.0" />
                </VBox.margin>
-            </Button>
-            <Button mnemonicParsing="false" onAction="#handleQuit" prefHeight="40.0" prefWidth="180.0" text="Quit">
+            </ImageView>
+            <ImageView fx:id="quitImage" fitHeight="72.0" fitWidth="180.0" onMouseClicked="#handleQuitImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
                <VBox.margin>
                   <Insets top="200.0" />
                </VBox.margin>
-            </Button>
+            </ImageView>
          </children>
       </VBox>
    </left>

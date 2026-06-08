@@ -1,0 +1,23 @@
+{
+
+  "version": "0.2.0",
+
+  "configurations": [
+
+    {
+
+      "type": "java",
+
+      "name": "Run JavaFX App",
+
+      "request": "launch",
+
+      "mainClass": "controller.Main",
+
+      "vmArgs": "--enable-native-access=javafx.graphics --module-path /Users/khanh/Downloads/javafx-sdk-26.0.1/lib --add-modules javafx.controls,javafx.fxml"
+
+    }
+
+  ]
+
+}

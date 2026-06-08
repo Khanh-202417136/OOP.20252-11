@@ -7,6 +7,7 @@ import java.util.List;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -15,15 +16,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import virus.Virus;
-import virus.VirusElement;
 import virus.VirusFactory;
-import virus.envelopedvirus.Covid19;
-import virus.envelopedvirus.HivVirus;
-import virus.nonenvelopedvirus.AdenoVirus;
-import virus.nonenvelopedvirus.PolioVirus;
 
 public class MainMenuController {
 
@@ -32,10 +29,21 @@ public class MainMenuController {
     // =========================
     @FXML private StackPane contentArea;
     @FXML private ImageView mainMenuGreetingImage;
+    @FXML private ImageView selectTypeImage;
+    @FXML private ImageView helpMenuImage;
+    @FXML private ImageView quitImage;
+
+    // =========================
+    // SHARED PANEL BACKGROUND
+    // =========================
+    @FXML private ImageView panelBackgroundImage;
 
     // =========================
     // HELP PANEL
     // =========================
+    @FXML private ImageView closeImage;
+    @FXML private ImageView prevImage;
+    @FXML private ImageView nextImage;
     @FXML private ImageView helpImageView;
     @FXML private Label helpPageLabel;
 
@@ -78,6 +86,9 @@ public class MainMenuController {
     @FXML
     public void initialize() {
         loadGreetingImage();
+        loadMainMenuButtonImages();
+        loadPanelBackgroundImage();
+        loadHelpButtonImages();
     }
 
     // =========================
@@ -85,9 +96,19 @@ public class MainMenuController {
     // =========================
     @FXML
     private void handleSelectType(ActionEvent event) {
+        handleSelectTypeLogic();
+    }
+
+    @FXML
+    private void handleSelectTypeImageClicked(MouseEvent event) {
+        handleSelectTypeLogic();
+    }
+
+    private void handleSelectTypeLogic() {
         try {
             Parent panel = loadSubview("/fxml/VirusTypePanel.fxml");
             contentArea.getChildren().setAll(panel);
+            loadPanelBackgroundImage();
             loadVirusTypeImages();
         } catch (IOException e) {
             e.printStackTrace();
@@ -96,10 +117,21 @@ public class MainMenuController {
 
     @FXML
     private void handleHelp(ActionEvent event) {
+        handleHelpLogic();
+    }
+
+    @FXML
+    private void handleHelpImageClicked(MouseEvent event) {
+        handleHelpLogic();
+    }
+
+    private void handleHelpLogic() {
         try {
             Parent panel = loadSubview("/fxml/HelpPanel.fxml");
             contentArea.getChildren().setAll(panel);
             helpIndex = 0;
+            loadPanelBackgroundImage();
+            loadHelpButtonImages();
             updateHelpSlide();
         } catch (IOException e) {
             e.printStackTrace();
@@ -108,6 +140,15 @@ public class MainMenuController {
 
     @FXML
     private void handleQuit(ActionEvent event) {
+        handleQuitLogic();
+    }
+
+    @FXML
+    private void handleQuitImageClicked(MouseEvent event) {
+        handleQuitLogic();
+    }
+
+    private void handleQuitLogic() {
         Platform.exit();
     }
 
@@ -116,9 +157,19 @@ public class MainMenuController {
     // =========================
     @FXML
     private void handleEnvelope(ActionEvent event) {
+        handleEnvelopeLogic();
+    }
+
+    @FXML
+    private void handleEnvelopeImageClicked(MouseEvent event) {
+        handleEnvelopeLogic();
+    }
+
+    private void handleEnvelopeLogic() {
         try {
             Parent panel = loadSubview("/fxml/VirusEnvelopedPanel.fxml");
             contentArea.getChildren().setAll(panel);
+            loadPanelBackgroundImage();
             loadEnvelopedPreviewImages();
         } catch (IOException e) {
             e.printStackTrace();
@@ -127,9 +178,19 @@ public class MainMenuController {
 
     @FXML
     private void handleNonEnvelope(ActionEvent event) {
+        handleNonEnvelopeLogic();
+    }
+
+    @FXML
+    private void handleNonEnvelopeImageClicked(MouseEvent event) {
+        handleNonEnvelopeLogic();
+    }
+
+    private void handleNonEnvelopeLogic() {
         try {
             Parent panel = loadSubview("/fxml/VirusNonEnvelopedPanel.fxml");
             contentArea.getChildren().setAll(panel);
+            loadPanelBackgroundImage();
             loadNonEnvelopedPreviewImages();
         } catch (IOException e) {
             e.printStackTrace();
@@ -141,11 +202,29 @@ public class MainMenuController {
     // =========================
     @FXML
     private void handleClose(ActionEvent event) {
+        handleCloseLogic();
+    }
+
+    @FXML
+    private void handleCloseImageClicked(MouseEvent event) {
+        handleCloseLogic();
+    }
+
+    private void handleCloseLogic() {
         showGreetingImage();
     }
 
     @FXML
     private void handleLeft(ActionEvent event) {
+        handleLeftLogic();
+    }
+
+    @FXML
+    private void handleLeftImageClicked(MouseEvent event) {
+        handleLeftLogic();
+    }
+
+    private void handleLeftLogic() {
         if (helpIndex > 0) {
             helpIndex--;
             updateHelpSlide();
@@ -154,6 +233,15 @@ public class MainMenuController {
 
     @FXML
     private void handleNext(ActionEvent event) {
+        handleNextLogic();
+    }
+
+    @FXML
+    private void handleNextImageClicked(MouseEvent event) {
+        handleNextLogic();
+    }
+
+    private void handleNextLogic() {
         if (helpIndex < helpImages.size() - 1) {
             helpIndex++;
             updateHelpSlide();
@@ -161,9 +249,7 @@ public class MainMenuController {
     }
 
     private void updateHelpSlide() {
-        if (helpImageView != null) {
-            helpImageView.setImage(loadImage(helpImages.get(helpIndex)));
-        }
+        setImage(helpImageView, helpImages.get(helpIndex));
         if (helpPageLabel != null) {
             helpPageLabel.setText((helpIndex + 1) + "/" + helpImages.size());
         }
@@ -174,23 +260,60 @@ public class MainMenuController {
     // =========================
     @FXML
     private void handleCovid(ActionEvent event) {
+        handleCovidLogic(event);
+    }
+
+    @FXML
+    private void handleCovidImageClicked(MouseEvent event) {
+        handleCovidLogic(event);
+    }
+
+    private void handleCovidLogic(Event event) {
         openVirusInformation(event, VirusFactory.create("Covid"));
     }
 
     @FXML
     private void handleHIV(ActionEvent event) {
+        handleHIVLogic(event);
+    }
+
+    @FXML
+    private void handleHIVImageClicked(MouseEvent event) {
+        handleHIVLogic(event);
+    }
+
+    private void handleHIVLogic(Event event) {
         openVirusInformation(event, VirusFactory.create("HIV"));
     }
+
     // =========================
     // NON-ENVELOPED VIRUS BUTTONS
     // =========================
     @FXML
     private void handleNonAdeno(ActionEvent event) {
+        handleNonAdenoLogic(event);
+    }
+
+    @FXML
+    private void handleNonAdenoImageClicked(MouseEvent event) {
+        handleNonAdenoLogic(event);
+    }
+
+    private void handleNonAdenoLogic(Event event) {
         openVirusInformation(event, VirusFactory.create("Adeno"));
     }
 
     @FXML
     private void handlePolio(ActionEvent event) {
+        handlePolioLogic(event);
+    }
+
+    @FXML
+    private void handlePolioImageClicked(MouseEvent event) {
+        handlePolioLogic(event);
+    }
+
+    private void handlePolioLogic(Event event) {
         openVirusInformation(event, VirusFactory.create("Polio"));
     }
 
@@ -199,52 +322,54 @@ public class MainMenuController {
     // =========================
     private void loadGreetingImage() {
         greetingImage = loadImage("/images/mainmenu/greeting.png");
-
-        if (mainMenuGreetingImage != null && greetingImage != null) {
-            mainMenuGreetingImage.setImage(greetingImage);
-        }
+        setImage(mainMenuGreetingImage, greetingImage);
     }
 
     private void showGreetingImage() {
         if (mainMenuGreetingImage != null) {
-            if (greetingImage != null) {
-                mainMenuGreetingImage.setImage(greetingImage);
-            }
+            setImage(mainMenuGreetingImage, greetingImage);
             contentArea.getChildren().setAll(mainMenuGreetingImage);
         }
+    }
+
+    // =========================
+    // IMAGE SETUP
+    // =========================
+    private void loadMainMenuButtonImages() {
+        setImage(selectTypeImage, "/images/buttons/main_select_type.png");
+        setImage(helpMenuImage, "/images/buttons/main_help.png");
+        setImage(quitImage, "/images/buttons/main_quit.png");
+    }
+
+    private void loadPanelBackgroundImage() {
+        setImage(panelBackgroundImage, "/images/backgrounds/panel_background.png");
+    }
+
+    private void loadHelpButtonImages() {
+        setImage(closeImage, "/images/buttons/nav_close.png");
+        setImage(prevImage, "/images/buttons/nav_prev.png");
+        setImage(nextImage, "/images/buttons/nav_next.png");
     }
 
     // =========================
     // VIRUS TYPE PANEL IMAGES
     // =========================
     private void loadVirusTypeImages() {
-        if (imgEnvelopeType != null) {
-            imgEnvelopeType.setImage(loadImage("/virus_preview_images/preview_envelope.png"));
-        }
-        if (imgNonEnvelopeType != null) {
-            imgNonEnvelopeType.setImage(loadImage("/virus_preview_images/preview_nonenvelope.png"));
-        }
+        setImage(imgEnvelopeType, "/virus_preview_images/preview_envelope.png");
+        setImage(imgNonEnvelopeType, "/virus_preview_images/preview_nonenvelope.png");
     }
 
     // =========================
     // SPECIFIC VIRUS PANEL IMAGES
     // =========================
     private void loadEnvelopedPreviewImages() {
-        if (imgEnvelope1 != null) {
-            imgEnvelope1.setImage(loadImage("/virus_preview_images/preview_covid19.png"));
-        }
-        if (imgEnvelope2 != null) {
-            imgEnvelope2.setImage(loadImage("/virus_preview_images/preview_hiv.png"));
-        }
+        setImage(imgEnvelope1, "/virus_preview_images/preview_covid19.png");
+        setImage(imgEnvelope2, "/virus_preview_images/preview_hiv.png");
     }
 
     private void loadNonEnvelopedPreviewImages() {
-        if (imgNonEnvelope1 != null) {
-            imgNonEnvelope1.setImage(loadImage("/virus_preview_images/preview_adeno.png"));
-        }
-        if (imgNonEnvelope2 != null) {
-            imgNonEnvelope2.setImage(loadImage("/virus_preview_images/preview_polio.png"));
-        }
+        setImage(imgNonEnvelope1, "/virus_preview_images/preview_adeno.png");
+        setImage(imgNonEnvelope2, "/virus_preview_images/preview_polio.png");
     }
 
     // =========================
@@ -259,7 +384,7 @@ public class MainMenuController {
     // =========================
     // OPEN VIRUS INFORMATION SCREEN
     // =========================
-    private void openVirusInformation(ActionEvent event, Virus virus) {
+    private void openVirusInformation(Event event, Virus virus) {
         try {
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -283,6 +408,18 @@ public class MainMenuController {
     // =========================
     // IMAGE LOADER
     // =========================
+    private void setImage(ImageView imageView, String path) {
+        if (imageView != null) {
+            imageView.setImage(loadImage(path));
+        }
+    }
+
+    private void setImage(ImageView imageView, Image image) {
+        if (imageView != null && image != null) {
+            imageView.setImage(image);
+        }
+    }
+
     private Image loadImage(String path) {
         try {
             URL resource = getClass().getResource(path);

@@ -19,6 +19,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import virus.Virus;
 import virus.VirusElement;
+import virus.VirusFactory;
 import virus.envelopedvirus.Covid19;
 import virus.envelopedvirus.HivVirus;
 import virus.nonenvelopedvirus.AdenoVirus;
@@ -173,37 +174,24 @@ public class MainMenuController {
     // =========================
     @FXML
     private void handleCovid(ActionEvent event) {
-        Virus virus = createCovidVirus();
-        if (virus != null) {
-            openVirusInformation(event, virus);
-        }
+        openVirusInformation(event, VirusFactory.create("Covid"));
     }
 
     @FXML
     private void handleHIV(ActionEvent event) {
-        Virus virus = createHivVirus();
-        if (virus != null) {
-            openVirusInformation(event, virus);
-        }
+        openVirusInformation(event, VirusFactory.create("HIV"));
     }
-
     // =========================
     // NON-ENVELOPED VIRUS BUTTONS
     // =========================
     @FXML
     private void handleNonAdeno(ActionEvent event) {
-        Virus virus = createAdenoVirus();
-        if (virus != null) {
-            openVirusInformation(event, virus);
-        }
+        openVirusInformation(event, VirusFactory.create("Adeno"));
     }
 
     @FXML
     private void handlePolio(ActionEvent event) {
-        Virus virus = createPolioVirus();
-        if (virus != null) {
-            openVirusInformation(event, virus);
-        }
+        openVirusInformation(event, VirusFactory.create("Polio"));
     }
 
     // =========================

@@ -1,1 +1,0 @@
-Compact enzyme-like molecule with two connected lobes.

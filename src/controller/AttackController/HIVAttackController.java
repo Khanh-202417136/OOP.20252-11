@@ -44,7 +44,7 @@ protected void handleStep2Animation() {
             vesicle.setOpacity(1.0);
         }
         TranslateTransition movePartial = new TranslateTransition(Duration.seconds(1.5), hiv);
-        movePartial.setByX(getCell().getLayoutX() - hiv.getLayoutX() - 200); // dừng trước nucleus
+        movePartial.setByX(getCell().getLayoutX() - hiv.getLayoutX() - 250); // dừng trước nucleus
         movePartial.setByY(getCell().getLayoutY() - hiv.getLayoutY() +100);
         movePartial.play();
     });

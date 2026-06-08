@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import virus.Virus;
 import virus.VirusElement;
+import virus.VirusFactory;
 import controller.VirusInformationController;
 import controller.MainMenuController;
 
@@ -72,11 +73,12 @@ public class InfectionProcessController {
         descriptionArea.setText("Click 'Step 1' to start the infection simulation process.");
         virus.setLayoutX(50); 
         virus.setLayoutY(200); 
-        
+
         cell.setLayoutX(400);
         cell.setLayoutY(100);
         simulationPane.getChildren().addAll(cell, virus);
 
+    
         virusAnimation = new TranslateTransition();
         virusAnimation.setNode(virus);
         virusAnimation.setDuration(Duration.seconds(2.5));
@@ -98,7 +100,7 @@ public class InfectionProcessController {
     void step1BtnPressed(ActionEvent event) {
         if (!isStep1Done) {
             descriptionArea.setText(readStepDescription("Step1.txt"));
-            double targetX = cell.getLayoutX() - virus.getLayoutX() -150;
+            double targetX = cell.getLayoutX() - virus.getLayoutX() -80;
             double targetY = cell.getLayoutY() - virus.getLayoutY() + 200;
             virusAnimation.setByX(targetX);
             virusAnimation.setByY(targetY);
@@ -115,6 +117,7 @@ public class InfectionProcessController {
             isStep2Done = true; 
         }
     }
+
 
     @FXML
     void step3BtnPressed(ActionEvent event) {
@@ -133,9 +136,9 @@ public class InfectionProcessController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/VirusInformation.fxml"));
         
-        VirusInformationController controller = new VirusInformationController(this.virus);
+        Virus freshVirus = VirusFactory.create(this.virus.getName());
+        VirusInformationController controller = new VirusInformationController(freshVirus);
         loader.setController(controller);
-        
         Parent root = loader.load();
         stage.setTitle("VIRUS INFORMATION");
         stage.setScene(new Scene(root));

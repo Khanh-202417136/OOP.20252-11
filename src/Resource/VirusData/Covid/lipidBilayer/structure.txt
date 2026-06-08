@@ -1,1 +1,0 @@
-Soft circular envelope layer with two lipid-like rings.

@@ -44,7 +44,7 @@ public class PolioAttackController extends InfectionProcessController {
             }
 
             TranslateTransition movePartial = new TranslateTransition(Duration.seconds(1.5), polio);
-            movePartial.setByX(getCell().getLayoutX() - polio.getLayoutX() - 200);
+            movePartial.setByX(getCell().getLayoutX() - polio.getLayoutX() - 150);
             movePartial.setByY(getCell().getLayoutY() - polio.getLayoutY() + 100);
             polio.penetrationAttack(getCell());
             movePartial.play();

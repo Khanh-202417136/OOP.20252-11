@@ -161,6 +161,8 @@ public class VirusInformationController {
         Parent root = loader.load();
         stage.setTitle("VIRUS MAIN MENU");
         stage.setScene(new Scene(root));
+        stage.sizeToScene();
+        stage.centerOnScreen();
         stage.show();
     }
 
@@ -183,6 +185,8 @@ public class VirusInformationController {
         Parent root = loader.load();
         stage.setTitle("INFECTION PROCESS SIMULATION");
         stage.setScene(new Scene(root));
+        stage.sizeToScene();
+        stage.centerOnScreen();
         stage.show();
     }
 

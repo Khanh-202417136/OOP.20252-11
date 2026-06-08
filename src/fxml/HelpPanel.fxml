@@ -14,7 +14,12 @@
          <top>
             <HBox alignment="CENTER" prefHeight="52.0" prefWidth="650.0" BorderPane.alignment="CENTER">
                <children>
-                  <ImageView fx:id="closeImage" fitHeight="42.0" fitWidth="110.0" onMouseClicked="#handleCloseImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" />
+                  <StackPane alignment="CENTER" maxHeight="44.0" maxWidth="112.0" minHeight="44.0" minWidth="112.0" onMouseClicked="#handleCloseImageClicked" pickOnBounds="true" prefHeight="44.0" prefWidth="112.0" style="-fx-cursor: hand;">
+                     <children>
+                        <ImageView fx:id="closeImage" fitHeight="44.0" fitWidth="112.0" mouseTransparent="true" preserveRatio="false" />
+                        <Label alignment="CENTER" mouseTransparent="true" prefHeight="44.0" prefWidth="112.0" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="CLOSE" textAlignment="CENTER" />
+                     </children>
+                  </StackPane>
                </children>
             </HBox>
          </top>
@@ -28,9 +33,19 @@
          <bottom>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0" BorderPane.alignment="CENTER">
                <children>
-                  <ImageView fx:id="prevImage" fitHeight="42.0" fitWidth="100.0" onMouseClicked="#handleLeftImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" />
+                  <StackPane alignment="CENTER" maxHeight="44.0" maxWidth="108.0" minHeight="44.0" minWidth="108.0" onMouseClicked="#handleLeftImageClicked" pickOnBounds="true" prefHeight="44.0" prefWidth="108.0" style="-fx-cursor: hand;">
+                     <children>
+                        <ImageView fx:id="prevImage" fitHeight="44.0" fitWidth="108.0" mouseTransparent="true" preserveRatio="false" />
+                        <Label alignment="CENTER" mouseTransparent="true" prefHeight="44.0" prefWidth="108.0" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="PREV" textAlignment="CENTER" />
+                     </children>
+                  </StackPane>
                   <Label fx:id="helpPageLabel" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4338ca;" text="1/5" />
-                  <ImageView fx:id="nextImage" fitHeight="42.0" fitWidth="100.0" onMouseClicked="#handleNextImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" />
+                  <StackPane alignment="CENTER" maxHeight="44.0" maxWidth="108.0" minHeight="44.0" minWidth="108.0" onMouseClicked="#handleNextImageClicked" pickOnBounds="true" prefHeight="44.0" prefWidth="108.0" style="-fx-cursor: hand;">
+                     <children>
+                        <ImageView fx:id="nextImage" fitHeight="44.0" fitWidth="108.0" mouseTransparent="true" preserveRatio="false" />
+                        <Label alignment="CENTER" mouseTransparent="true" prefHeight="44.0" prefWidth="108.0" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="NEXT" textAlignment="CENTER" />
+                     </children>
+                  </StackPane>
                </children>
                <padding>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />

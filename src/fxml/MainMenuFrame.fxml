@@ -19,21 +19,33 @@
             <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
          </padding>
          <children>
-            <ImageView fx:id="selectTypeImage" fitHeight="72.0" fitWidth="180.0" onMouseClicked="#handleSelectTypeImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+            <StackPane alignment="CENTER" maxHeight="70.0" maxWidth="180.0" minHeight="70.0" minWidth="180.0" onMouseClicked="#handleSelectTypeImageClicked" pickOnBounds="true" prefHeight="70.0" prefWidth="180.0" style="-fx-cursor: hand;">
                <VBox.margin>
                   <Insets top="150.0" />
                </VBox.margin>
-            </ImageView>
-            <ImageView fx:id="helpMenuImage" fitHeight="72.0" fitWidth="180.0" onMouseClicked="#handleHelpImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+               <children>
+                  <ImageView fx:id="selectTypeImage" fitHeight="70.0" fitWidth="180.0" mouseTransparent="true" preserveRatio="false" />
+                  <Label alignment="CENTER" mouseTransparent="true" prefHeight="70.0" prefWidth="180.0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="SELECT TYPE" textAlignment="CENTER" />
+               </children>
+            </StackPane>
+            <StackPane alignment="CENTER" maxHeight="70.0" maxWidth="180.0" minHeight="70.0" minWidth="180.0" onMouseClicked="#handleHelpImageClicked" pickOnBounds="true" prefHeight="70.0" prefWidth="180.0" style="-fx-cursor: hand;">
                <VBox.margin>
                   <Insets top="50.0" />
                </VBox.margin>
-            </ImageView>
-            <ImageView fx:id="quitImage" fitHeight="72.0" fitWidth="180.0" onMouseClicked="#handleQuitImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+               <children>
+                  <ImageView fx:id="helpMenuImage" fitHeight="70.0" fitWidth="180.0" mouseTransparent="true" preserveRatio="false" />
+                  <Label alignment="CENTER" mouseTransparent="true" prefHeight="70.0" prefWidth="180.0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="HELP" textAlignment="CENTER" />
+               </children>
+            </StackPane>
+            <StackPane alignment="CENTER" maxHeight="70.0" maxWidth="180.0" minHeight="70.0" minWidth="180.0" onMouseClicked="#handleQuitImageClicked" pickOnBounds="true" prefHeight="70.0" prefWidth="180.0" style="-fx-cursor: hand;">
                <VBox.margin>
                   <Insets top="200.0" />
                </VBox.margin>
-            </ImageView>
+               <children>
+                  <ImageView fx:id="quitImage" fitHeight="70.0" fitWidth="180.0" mouseTransparent="true" preserveRatio="false" />
+                  <Label alignment="CENTER" mouseTransparent="true" prefHeight="70.0" prefWidth="180.0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="QUIT" textAlignment="CENTER" />
+               </children>
+            </StackPane>
          </children>
       </VBox>
    </left>

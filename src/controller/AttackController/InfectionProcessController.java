@@ -77,10 +77,10 @@ public class InfectionProcessController {
         descriptionArea.setEditable(false);
         descriptionArea.setText("Click 'Step 1' to start the infection simulation process.");
         virus.setLayoutX(50);
-        virus.setLayoutY(200);
+        virus.setLayoutY(120);
 
         cell.setLayoutX(400);
-        cell.setLayoutY(100);
+        cell.setLayoutY(20);
         simulationPane.getChildren().addAll(cell, virus);
 
         virusAnimation = new TranslateTransition();
@@ -181,6 +181,8 @@ public class InfectionProcessController {
         Parent root = loader.load();
         stage.setTitle("VIRUS INFORMATION");
         stage.setScene(new Scene(root));
+        stage.sizeToScene();
+        stage.centerOnScreen();
         stage.show();
     }
 
@@ -203,6 +205,8 @@ public class InfectionProcessController {
         Parent root = loader.load();
         stage.setTitle("VIRUS MAIN MENU");
         stage.setScene(new Scene(root));
+        stage.sizeToScene();
+        stage.centerOnScreen();
         stage.show();
     }
 

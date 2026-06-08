@@ -398,6 +398,8 @@ public class MainMenuController {
             Parent root = loader.load();
             stage.setTitle("VIRUS INFORMATION");
             stage.setScene(new Scene(root));
+            stage.sizeToScene();
+            stage.centerOnScreen();
             stage.show();
 
         } catch (IOException e) {

@@ -21,11 +21,15 @@
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </padding>
                <children>
-                  <ImageView fx:id="backImage" fitHeight="42.0" fitWidth="132.0" onMouseClicked="#backImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+                  <StackPane alignment="CENTER" maxHeight="46.0" maxWidth="132.0" minHeight="46.0" minWidth="132.0" onMouseClicked="#backImageClicked" pickOnBounds="true" prefHeight="46.0" prefWidth="132.0" style="-fx-cursor: hand;">
                      <HBox.margin>
                         <Insets top="5.0" />
                      </HBox.margin>
-                  </ImageView>
+                     <children>
+                        <ImageView fx:id="backImage" fitHeight="46.0" fitWidth="132.0" mouseTransparent="true" preserveRatio="false" />
+                        <Label alignment="CENTER" mouseTransparent="true" prefHeight="46.0" prefWidth="132.0" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="BACK" textAlignment="CENTER" />
+                     </children>
+                  </StackPane>
                   <Label alignment="CENTER" prefHeight="55.0" prefWidth="756.0" text="Virus Information" textAlignment="CENTER" textFill="#1f2937">
                      <font>
                         <Font name="Arial" size="30.0" />
@@ -86,7 +90,12 @@
          <bottom>
             <StackPane prefHeight="82.0" prefWidth="936.0" BorderPane.alignment="CENTER">
                <children>
-                  <ImageView fx:id="showInfectionImage" fitHeight="62.0" fitWidth="280.0" onMouseClicked="#showInfectionImageClicked" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" />
+                  <StackPane alignment="CENTER" maxHeight="62.0" maxWidth="280.0" minHeight="62.0" minWidth="280.0" onMouseClicked="#showInfectionImageClicked" pickOnBounds="true" prefHeight="62.0" prefWidth="280.0" style="-fx-cursor: hand;">
+                     <children>
+                        <ImageView fx:id="showInfectionImage" fitHeight="62.0" fitWidth="280.0" mouseTransparent="true" preserveRatio="false" />
+                        <Label alignment="CENTER" mouseTransparent="true" prefHeight="62.0" prefWidth="280.0" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="SHOW INFECTION" textAlignment="CENTER" />
+                     </children>
+                  </StackPane>
                </children>
                <BorderPane.margin>
                   <Insets bottom="15.0" top="15.0" />

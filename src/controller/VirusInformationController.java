@@ -6,7 +6,6 @@ import java.util.HashMap;
 import controller.AttackController.AdenoAttackController;
 import controller.AttackController.CovidAttackController;
 import controller.AttackController.HIVAttackController;
-import controller.AttackController.InfectionProcessController;
 import controller.AttackController.PolioAttackController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -56,7 +55,7 @@ public class VirusInformationController {
             imgView.setImage(readOverviewImage());
             
             String componentNames = String.join(", ", virusElementMap.keySet());
-            nameArea.setText(virus.getName());
+            nameArea.setText("Name: " + virus.getName());
             structureArea.setText("Overview structure of " + virus.getName() + " includes:\n" + componentNames); 
             functionArea.setText(""); 
         });
@@ -71,9 +70,9 @@ public class VirusInformationController {
                 VirusElement compData = virusElementMap.get(componentName);
                 if (compData != null) {
                     imgView.setImage(readComponentImage(componentName)); 
-                    nameArea.setText(readComponentFile(componentName, "name.txt"));
-                    structureArea.setText(readComponentFile(componentName, "structure.txt"));
-                    functionArea.setText(readComponentFile(componentName, "function.txt"));
+                    nameArea.setText("Name: " + readComponentFile(componentName, "name.txt"));
+                    structureArea.setText("Structure: " + readComponentFile(componentName, "structure.txt"));
+                    functionArea.setText("Function: " + readComponentFile(componentName, "function.txt"));
                 }
             });
             

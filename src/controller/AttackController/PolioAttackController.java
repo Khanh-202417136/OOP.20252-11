@@ -1,5 +1,6 @@
 package controller.AttackController;
 
+import controller.InfectionProcessController;
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.TranslateTransition;

@@ -1,6 +1,7 @@
 package controller.AttackController;
 
 import cell.CellElement;
+import controller.InfectionProcessController;
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.TranslateTransition;
@@ -20,7 +21,7 @@ public class HIVAttackController extends InfectionProcessController {
     }
 
     @Override
-protected void handleStep2Animation() {
+    protected void handleStep2Animation() {
     if (hiv == null) return;
     for (VirusElement component : hiv.getFields().values()) {
         if (!component.equals(hiv.getAcidNucleic())) {

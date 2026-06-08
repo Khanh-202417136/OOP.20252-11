@@ -1,4 +1,4 @@
-package controller.AttackController;
+package controller;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,8 +20,6 @@ import javafx.util.Duration;
 import virus.Virus;
 import virus.VirusElement;
 import virus.VirusFactory;
-import controller.VirusInformationController;
-import controller.MainMenuController;
 
 
 

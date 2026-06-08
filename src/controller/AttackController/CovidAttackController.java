@@ -24,7 +24,7 @@ public class CovidAttackController extends InfectionProcessController {
 
         if (covid == null) return;
         TranslateTransition moveCloser = new TranslateTransition(Duration.seconds(1.2), covid);
-        moveCloser.setByX(80);
+        moveCloser.setByX(0);
         moveCloser.setByY(0);
         moveCloser.setOnFinished(e -> {
             covid.fusionAttack(getCell());

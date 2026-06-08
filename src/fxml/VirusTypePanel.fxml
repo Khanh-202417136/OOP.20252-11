@@ -13,13 +13,13 @@
    <children>
       <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0" spacing="15.0">
          <children>
-            <ImageView fx:id="imgEnvelope" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="imgEnvelopeType" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
             <Button fx:id="btnEnvelope" mnemonicParsing="false" onAction="#handleEnvelope" prefHeight="40.0" prefWidth="150.0" text="Envelope" />
          </children>
       </VBox>
       <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0">
          <children>
-            <ImageView fx:id="imgNonEnvelope" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="imgNonEnvelopeType" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
             <Button fx:id="btnNonEnvelope" mnemonicParsing="false" onAction="#handleNonEnvelope" prefHeight="40.0" prefWidth="150.0" text="Non-Envelope" />
          </children>
       </VBox>

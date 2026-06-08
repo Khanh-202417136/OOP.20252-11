@@ -27,16 +27,41 @@ import virus.nonenvelopedvirus.PolioVirus;
 
 public class MainMenuController {
 
+    // =========================
+    // MAIN MENU
+    // =========================
     @FXML private StackPane contentArea;
+    @FXML private ImageView mainMenuGreetingImage;
+
+    // =========================
+    // HELP PANEL
+    // =========================
     @FXML private ImageView helpImageView;
     @FXML private Label helpPageLabel;
 
+    // =========================
+    // VIRUS TYPE PANEL
+    // =========================
+    @FXML private ImageView imgEnvelopeType;
+    @FXML private ImageView imgNonEnvelopeType;
+
+    // =========================
+    // ENVELOPED PANEL
+    // =========================
     @FXML private ImageView imgEnvelope1;
     @FXML private ImageView imgEnvelope2;
+
+    // =========================
+    // NON-ENVELOPED PANEL
+    // =========================
     @FXML private ImageView imgNonEnvelope1;
     @FXML private ImageView imgNonEnvelope2;
 
-    // Đường dẫn ảnh Help (Hãy đảm bảo thư mục images/help tồn tại trong src/Resource hoặc src)
+    // =========================
+    // DATA
+    // =========================
+    private Image greetingImage;
+
     private final List<String> helpImages = Arrays.asList(
         "/images/help/help1.png",
         "/images/help/help2.png",
@@ -48,14 +73,22 @@ public class MainMenuController {
     private int helpIndex = 0;
 
     // =========================
+    // INITIALIZE
+    // =========================
+    @FXML
+    public void initialize() {
+        loadGreetingImage();
+    }
+
+    // =========================
     // MAIN MENU BUTTONS
     // =========================
-
     @FXML
     private void handleSelectType(ActionEvent event) {
         try {
             Parent panel = loadSubview("/fxml/VirusTypePanel.fxml");
             contentArea.getChildren().setAll(panel);
+            loadVirusTypeImages();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -79,9 +112,8 @@ public class MainMenuController {
     }
 
     // =========================
-    // VIRUS TYPE PANEL
+    // VIRUS TYPE PANEL BUTTONS
     // =========================
-
     @FXML
     private void handleEnvelope(ActionEvent event) {
         try {
@@ -105,12 +137,11 @@ public class MainMenuController {
     }
 
     // =========================
-    // HELP PANEL
+    // HELP PANEL BUTTONS
     // =========================
-
     @FXML
     private void handleClose(ActionEvent event) {
-        contentArea.getChildren().clear();
+        showGreetingImage();
     }
 
     @FXML
@@ -139,9 +170,8 @@ public class MainMenuController {
     }
 
     // =========================
-    // ENVELOPED VIRUS PANEL
+    // ENVELOPED VIRUS BUTTONS
     // =========================
-
     @FXML
     private void handleCovid(ActionEvent event) {
         openVirusInformation(event, VirusFactory.create("Covid"));
@@ -152,9 +182,8 @@ public class MainMenuController {
         openVirusInformation(event, VirusFactory.create("HIV"));
     }
     // =========================
-    // NON-ENVELOPED VIRUS PANEL
+    // NON-ENVELOPED VIRUS BUTTONS
     // =========================
-
     @FXML
     private void handleNonAdeno(ActionEvent event) {
         openVirusInformation(event, VirusFactory.create("Adeno"));
@@ -166,35 +195,40 @@ public class MainMenuController {
     }
 
     // =========================
-    // NAVIGATION HELPERS
+    // GREETING IMAGE
     // =========================
+    private void loadGreetingImage() {
+        greetingImage = loadImage("/images/mainmenu/greeting.png");
 
-    private Parent loadSubview(String fxmlPath) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-        loader.setController(this);
-        return loader.load();
+        if (mainMenuGreetingImage != null && greetingImage != null) {
+            mainMenuGreetingImage.setImage(greetingImage);
+        }
     }
 
-    private void openVirusInformation(ActionEvent event, Virus virus) {
-        try {
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/VirusInformation.fxml"));
-            VirusInformationController controller = new VirusInformationController(virus);
-            loader.setController(controller);
-
-            Parent root = loader.load();
-            stage.setTitle("VIRUS INFORMATION");
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
+    private void showGreetingImage() {
+        if (mainMenuGreetingImage != null) {
+            if (greetingImage != null) {
+                mainMenuGreetingImage.setImage(greetingImage);
+            }
+            contentArea.getChildren().setAll(mainMenuGreetingImage);
         }
     }
 
     // =========================
-    // PREVIEW IMAGE LOADERS 
+    // VIRUS TYPE PANEL IMAGES
     // =========================
+    private void loadVirusTypeImages() {
+        if (imgEnvelopeType != null) {
+            imgEnvelopeType.setImage(loadImage("/virus_preview_images/preview_envelope.png"));
+        }
+        if (imgNonEnvelopeType != null) {
+            imgNonEnvelopeType.setImage(loadImage("/virus_preview_images/preview_nonenvelope.png"));
+        }
+    }
 
+    // =========================
+    // SPECIFIC VIRUS PANEL IMAGES
+    // =========================
     private void loadEnvelopedPreviewImages() {
         if (imgEnvelope1 != null) {
             imgEnvelope1.setImage(loadImage("/virus_preview_images/preview_covid19.png"));
@@ -213,6 +247,42 @@ public class MainMenuController {
         }
     }
 
+    // =========================
+    // LOADING FXML SUBVIEWS
+    // =========================
+    private Parent loadSubview(String fxmlPath) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+        loader.setController(this);
+        return loader.load();
+    }
+
+    // =========================
+    // OPEN VIRUS INFORMATION SCREEN
+    // =========================
+    private void openVirusInformation(ActionEvent event, Virus virus) {
+        try {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getClassLoader().getResource("fxml/VirusInformation.fxml")
+            );
+
+            VirusInformationController controller = new VirusInformationController(virus);
+            loader.setController(controller);
+
+            Parent root = loader.load();
+            stage.setTitle("VIRUS INFORMATION");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // =========================
+    // IMAGE LOADER
+    // =========================
     private Image loadImage(String path) {
         try {
             URL resource = getClass().getResource(path);
@@ -222,67 +292,6 @@ public class MainMenuController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return null; // Trả về null nếu ảnh bị thiếu để không sập chương trình
-    }
-
-    // =========================
-    // MAP BUTTONS TO REAL VIRUS OBJECTS
-    // =========================
-
-    private Virus Covid() {
-        VirusElement acidNucleic = VirusElement.createVirusComponent("Covid/acidNucleic");
-        VirusElement capsid = VirusElement.createVirusComponent("Covid/capsid");
-        VirusElement eProtein = VirusElement.createVirusComponent("Covid/eProtein");
-        VirusElement glycoProtein = VirusElement.createVirusComponent("Covid/glycoProtein");
-        VirusElement lipidBilayer = VirusElement.createVirusComponent("Covid/lipidBilayer");
-        VirusElement mProtein = VirusElement.createVirusComponent("Covid/mProtein");
-        
-        URL url = getClass().getResource("/virus_preview_images/preview_covid19.png");
-        String covidPath = (url != null) ? url.toExternalForm() : null;
-        
-        return new Covid19("Covid", covidPath, acidNucleic, capsid, lipidBilayer, glycoProtein, eProtein, mProtein);
-    }
-
-    private Virus Hiv() {
-        VirusElement acidNucleic = VirusElement.createVirusComponent("HIV/acidNucleic");
-        VirusElement capsid = VirusElement.createVirusComponent("HIV/capsid");
-        VirusElement glycoProtein = VirusElement.createVirusComponent("HIV/glycoProtein");
-        VirusElement integrase = VirusElement.createVirusComponent("HIV/integrase");
-        VirusElement lipidBilayer = VirusElement.createVirusComponent("HIV/lipidBilayer");
-        VirusElement proteinMatrix = VirusElement.createVirusComponent("HIV/proteinMatrix");
-        VirusElement reverseTranscriptase = VirusElement.createVirusComponent("HIV/reverseTranscriptase");
-        VirusElement tat = VirusElement.createVirusComponent("HIV/tat");
-        
-        URL url = getClass().getResource("/virus_preview_images/preview_hiv.png");
-        String hivPath = (url != null) ? url.toExternalForm() : null;
-        
-        return new HivVirus("HIV", hivPath, acidNucleic, capsid, lipidBilayer, glycoProtein, tat, integrase, reverseTranscriptase, proteinMatrix);
-    }
-
-    private Virus Adeno() {
-        VirusElement acidNucleic = VirusElement.createVirusComponent("Adeno/acidNucleic");
-        VirusElement capsid = VirusElement.createVirusComponent("Adeno/capsid");
-        VirusElement hexon = VirusElement.createVirusComponent("Adeno/hexon");
-        VirusElement fiber = VirusElement.createVirusComponent("Adeno/fiber");
-        VirusElement pentonBase = VirusElement.createVirusComponent("Adeno/pentonBase");
-        
-        URL url = getClass().getResource("/virus_preview_images/preview_adeno.png");
-        String adenoPath = (url != null) ? url.toExternalForm() : null;
-        
-        return new AdenoVirus("Adeno", adenoPath, acidNucleic, capsid, hexon, fiber, pentonBase);
-    }
-
-    private Virus Polio() {
-        VirusElement acidNucleic = VirusElement.createVirusComponent("Polio/acidNucleic");
-        VirusElement capsid = VirusElement.createVirusComponent("Polio/capsid");
-        VirusElement vp1 = VirusElement.createVirusComponent("Polio/vp1");
-        VirusElement vp2 = VirusElement.createVirusComponent("Polio/vp2");
-        VirusElement vp3 = VirusElement.createVirusComponent("Polio/vp3");
-        VirusElement vp4 = VirusElement.createVirusComponent("Polio/vp4");
-        
-        URL url = getClass().getResource("/virus_preview_images/preview_polio.png");
-        String polioPath = (url != null) ? url.toExternalForm() : null;
-        
-        return new PolioVirus("Polio", polioPath, acidNucleic, capsid, vp1, vp2, vp3, vp4);
+        return null;
     }
 }

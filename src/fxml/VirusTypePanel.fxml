@@ -6,7 +6,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="650.0" spacing="80.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <padding>
       <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
@@ -14,13 +13,13 @@
    <children>
       <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0" spacing="15.0">
          <children>
-            <ImageView fx:id="imgEnveloped" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="imgEnvelopeType" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
             <Button fx:id="btnEnvelope" mnemonicParsing="false" onAction="#handleEnvelope" prefHeight="40.0" prefWidth="150.0" text="Envelope" />
          </children>
       </VBox>
       <VBox alignment="CENTER" prefHeight="300.0" prefWidth="200.0">
          <children>
-            <ImageView fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="imgNonEnvelopeType" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
             <Button fx:id="btnNonEnvelope" mnemonicParsing="false" onAction="#handleNonEnvelope" prefHeight="40.0" prefWidth="150.0" text="Non-Envelope" />
          </children>
       </VBox>

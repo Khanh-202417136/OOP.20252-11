@@ -31,6 +31,9 @@ public class Covid19 extends EnvelopedVirus {
     public boolean canInfect(cell.ReceptorType targetReceptor) {
         return targetReceptor == cell.ReceptorType.ACE2 || targetReceptor == cell.ReceptorType.NRP1;
     }
+    public cell.ReceptorType getDefaultReceptor() {
+        return cell.ReceptorType.ACE2;
+    }
 
 
 

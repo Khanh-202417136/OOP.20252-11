@@ -21,4 +21,5 @@ public abstract class EnvelopedVirus extends Virus {
     }
     public abstract boolean canInfect(cell.ReceptorType targetReceptor);
     public abstract void fusionAttack(HostCell hostCell);
+    public abstract cell.ReceptorType getDefaultReceptor();
 }

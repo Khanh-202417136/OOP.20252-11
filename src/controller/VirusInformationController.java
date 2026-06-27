@@ -47,7 +47,7 @@ public class VirusInformationController {
     @FXML private ImageView showInfectionImage;
     @FXML private HBox componentButtonBox;
     @FXML private ComboBox<ReceptorType> receptorComboBox;
-    private HBox receptorRow;
+    @FXML private HBox receptorRow;
 
     public VirusInformationController(Virus virus) {
         this.virus = virus;
@@ -61,18 +61,19 @@ public class VirusInformationController {
         virusTypeLabel.setText(virus.getClass().getSuperclass().getSimpleName());
         virusNameLabel.setText(virus.getName());
         // thêm mới
-        if (receptorComboBox != null) {
-            receptorComboBox.setItems(javafx.collections.FXCollections.observableArrayList(cell.ReceptorType.values()));
-            
-            if (virus.getName().equals("Covid")) {
-                receptorComboBox.setValue(cell.ReceptorType.ACE2);
-            } else if (virus.getName().equals("HIV")) {
-                receptorComboBox.setValue(cell.ReceptorType.CD4);
+        if (receptorComboBox != null && receptorRow != null) {
+            if (virus instanceof virus.envelopedvirus.EnvelopedVirus) {
+                receptorRow.setVisible(true);
+                receptorRow.setManaged(true);
+                virus.envelopedvirus.EnvelopedVirus envVirus = (virus.envelopedvirus.EnvelopedVirus) virus;
+                receptorComboBox.setItems(javafx.collections.FXCollections.observableArrayList(cell.ReceptorType.values()));
+                receptorComboBox.setValue(envVirus.getDefaultReceptor());
+                
             } else {
-                receptorComboBox.setValue(cell.ReceptorType.NONE);
+                // Nếu là virus trần (Adeno, Polio): Xóa sổ hoàn toàn để tránh rác
+                receptorRow.setVisible(false);  
+                receptorRow.setManaged(false);  
             }
-        } else {
-            System.out.println("CẢNH BÁO: receptorComboBox đang bị NULL! Hãy kiểm tra lại fx:id trong FXML.");
         }
         // thêm mới
         componentButtonBox.getChildren().clear();

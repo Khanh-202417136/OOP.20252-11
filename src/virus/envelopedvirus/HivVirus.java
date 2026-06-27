@@ -53,4 +53,9 @@ public class HivVirus extends EnvelopedVirus implements Vesicle {
     public boolean canInfect(cell.ReceptorType targetReceptor) {
         return targetReceptor == cell.ReceptorType.CD4 || targetReceptor == cell.ReceptorType.CXCR4;
     }
+    @Override
+    public cell.ReceptorType getDefaultReceptor() {
+        return cell.ReceptorType.CD4;
+    }
+    
 }

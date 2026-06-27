@@ -9,7 +9,7 @@ import virus.Virus;
 import virus.VirusElement;
 import virus.nonenvelopedvirus.PolioVirus;
 
-public class PolioAttackController extends InfectionProcessController {
+public class PolioAttackController extends NonEnvelopedAttackController {
 
     private PolioVirus polio;
     private VirusElement vesicle;
@@ -21,8 +21,8 @@ public class PolioAttackController extends InfectionProcessController {
         }
     }
     @Override
-    protected void handleStep2Animation() {
-        if (polio == null) return;
+    protected boolean handleStep2Animation() {
+        if (polio == null) return false;
         for (VirusElement component : polio.getFields().values()) {
             if (!component.equals(polio.getAcidNucleic())) {
                 FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.5), component);
@@ -44,12 +44,13 @@ public class PolioAttackController extends InfectionProcessController {
             }
 
             TranslateTransition movePartial = new TranslateTransition(Duration.seconds(1.5), polio);
-            movePartial.setByX(getCell().getLayoutX() - polio.getLayoutX() - 150);
+            movePartial.setByX(getCell().getLayoutX() - polio.getLayoutX() - 190);
             movePartial.setByY(getCell().getLayoutY() - polio.getLayoutY() + 100);
             polio.penetrationAttack(getCell());
             movePartial.play();
         });
         makeVesicle.play();
+        return true;
     }
 
     @Override

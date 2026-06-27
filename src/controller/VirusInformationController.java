@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
 
+import cell.ReceptorType;
 import controller.AttackController.AdenoAttackController;
 import controller.AttackController.CovidAttackController;
 import controller.AttackController.HIVAttackController;
@@ -17,6 +18,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
@@ -24,6 +26,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import cell.ReceptorType;
 
 import virus.Virus;
 import virus.VirusElement;
@@ -43,6 +46,8 @@ public class VirusInformationController {
     @FXML private ImageView backImage;
     @FXML private ImageView showInfectionImage;
     @FXML private HBox componentButtonBox;
+    @FXML private ComboBox<ReceptorType> receptorComboBox;
+    private HBox receptorRow;
 
     public VirusInformationController(Virus virus) {
         this.virus = virus;
@@ -55,8 +60,22 @@ public class VirusInformationController {
 
         virusTypeLabel.setText(virus.getClass().getSuperclass().getSimpleName());
         virusNameLabel.setText(virus.getName());
+        // thêm mới
+        if (receptorComboBox != null) {
+            receptorComboBox.setItems(javafx.collections.FXCollections.observableArrayList(cell.ReceptorType.values()));
+            
+            if (virus.getName().equals("Covid")) {
+                receptorComboBox.setValue(cell.ReceptorType.ACE2);
+            } else if (virus.getName().equals("HIV")) {
+                receptorComboBox.setValue(cell.ReceptorType.CD4);
+            } else {
+                receptorComboBox.setValue(cell.ReceptorType.NONE);
+            }
+        } else {
+            System.out.println("CẢNH BÁO: receptorComboBox đang bị NULL! Hãy kiểm tra lại fx:id trong FXML.");
+        }
+        // thêm mới
         componentButtonBox.getChildren().clear();
-
         Button defaultBtn = new Button("Overview");
         defaultBtn.setStyle("-fx-background-color: #7C3AED; -fx-text-fill: white; -fx-background-radius: 10;");
 
@@ -179,7 +198,8 @@ public class VirusInformationController {
     private void showInfectionProcess(Event event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/InfectionProcess.fxml"));
-        InfectionProcessController controller = createAttackController(this.virus);
+        cell.ReceptorType userSelectedReceptor = receptorComboBox.getValue();
+        InfectionProcessController controller = createAttackController(this.virus,userSelectedReceptor);
         loader.setController(controller);
 
         Parent root = loader.load();
@@ -189,16 +209,18 @@ public class VirusInformationController {
         stage.centerOnScreen();
         stage.show();
     }
-
-    private InfectionProcessController createAttackController(Virus virus) {
+// Review lại đoạn này
+    private InfectionProcessController createAttackController(Virus virus,cell.ReceptorType receptor) {
         switch (virus.getName()) {
-            case "Covid": return new CovidAttackController(virus);
-            case "HIV": return new HIVAttackController(virus);
+            case "Covid": return new CovidAttackController(virus,receptor);
+            case "HIV": return new HIVAttackController(virus,receptor);
             case "Adeno": return new AdenoAttackController(virus);
             case "Polio": return new PolioAttackController(virus);
-            default: return new InfectionProcessController(virus);
+            default: 
+            throw new IllegalArgumentException("Unknown virus type for simulation.");
         }
     }
+// Review lại đoạn này
 
     private void loadScreenImages() {
         setImage(infoBackgroundImage, "/images/backgrounds/panel_background.png");

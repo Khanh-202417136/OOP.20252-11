@@ -1,1 +1,1 @@
-Step 2 of Adeno
+The host cell membrane invaginates, engulfing the Adenovirus inside a specialized vesicle called an endosome. Once internalized, this vesicle detaches from the membrane and travels through the cytoplasm along the microtubule network, moving toward the center of the cell before coming to a temporary halt.

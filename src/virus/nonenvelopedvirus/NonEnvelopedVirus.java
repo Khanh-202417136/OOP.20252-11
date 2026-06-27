@@ -14,9 +14,4 @@ public abstract class NonEnvelopedVirus extends Virus {
         CellElement cellMembrane = hostCell.getMembrane();
         cellMembrane.setInfectionState(2);
     }
-    public void attackNucleus(HostCell cell, Virus virus){
-        cell.getChildren().add(virus);
-        cell.getNucleus().setInfectionState(2);
-
-    }
 }

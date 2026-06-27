@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ComboBox?>
 
 <StackPane prefHeight="808.0" prefWidth="936.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
@@ -51,6 +52,19 @@
                                     <Font name="System Bold" size="32.0" />
                                  </font>
                               </Label>
+                              <HBox fx:id="receptorRow" alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label text="Host Cell Receptor:" textFill="#1f2937">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ComboBox fx:id="receptorComboBox" prefWidth="180.0" style="-fx-background-color: white; -fx-border-color: #7C3AED; -fx-border-radius: 5; -fx-background-radius: 5;" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets left="15.0" right="15.0" />
+                                 </VBox.margin>
+                              </HBox>
                               <TextArea fx:id="nameArea" editable="false" prefHeight="53.0" prefWidth="346.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Name:" wrapText="true" />
                               <TextArea fx:id="structureArea" editable="false" prefHeight="200.0" prefWidth="200.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Structure:" wrapText="true" />
                               <TextArea fx:id="functionArea" editable="false" prefHeight="200.0" prefWidth="200.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Function:" wrapText="true" />

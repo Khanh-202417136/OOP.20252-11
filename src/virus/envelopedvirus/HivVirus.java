@@ -50,4 +50,7 @@ public class HivVirus extends EnvelopedVirus implements Vesicle {
     public VirusElement getProteinMatrix() {
         return proteinMatrix;
     }
+    public boolean canInfect(cell.ReceptorType targetReceptor) {
+        return targetReceptor == cell.ReceptorType.CD4 || targetReceptor == cell.ReceptorType.CXCR4;
+    }
 }

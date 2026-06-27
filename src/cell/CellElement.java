@@ -23,7 +23,7 @@ public class CellElement extends ImageView {
         URL uninfectedUrl = loader.getResource(basePath + "uninfected.png");
         URL infectingUrl = loader.getResource(basePath + "infecting.png");
         URL infectedUrl = loader.getResource(basePath + "infected.png");
-
+        
         Image uninfectedImgData = (uninfectedUrl != null) ? new Image(uninfectedUrl.toExternalForm()) : null;
         Image infectingImgData = (infectingUrl != null) ? new Image(infectingUrl.toExternalForm()) : null;
         Image infectedImgData = (infectedUrl != null) ? new Image(infectedUrl.toExternalForm()) : null;

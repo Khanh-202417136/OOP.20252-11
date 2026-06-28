@@ -64,7 +64,7 @@ public abstract class InfectionProcessController {
         loadControlImages();
 
         try {
-            // 
+            
             cell = initHostCell();
             
             cell.getMembrane().setInfectionState(0);
@@ -106,13 +106,8 @@ public abstract class InfectionProcessController {
     }
 
     @FXML
-    void step1BtnPressed(ActionEvent event) { handleStep1Logic(); }
-
-    @FXML
-    private void step1ImageClicked(MouseEvent event) { handleStep1Logic(); }
-
-    private void handleStep1Logic() {
-        if (!isStep1Done) {
+    void step1BtnClicked(MouseEvent event) { 
+    	if (!isStep1Done) {
             descriptionArea.setText(readStepDescription("Step1.txt"));
             double targetX = cell.getLayoutX() - virus.getLayoutX() - 80;
             double targetY = cell.getLayoutY() - virus.getLayoutY() + 200;
@@ -124,36 +119,26 @@ public abstract class InfectionProcessController {
     }
 
     @FXML
-    void step2BtnPressed(ActionEvent event) { handleStep2Logic(); }
-
-    @FXML
-    private void step2ImageClicked(MouseEvent event) { handleStep2Logic(); }
-
-    private void handleStep2Logic() {
-        if (isStep1Done && !isStep2Done) { 
-            descriptionArea.setText(readStepDescription("Step2.txt"));
-            
-            // Sửa đoạn này: Lớp con trả về true thì mới tính là hoàn thành Step 2
-            boolean isSuccess = handleStep2Animation(); 
-            
-            if (isSuccess) {
-                isStep2Done = true; 
-            } else {
-                isStep2Done = false; // Thất bại thì không cho bật cờ xong Step 2
-            }
-        }
+    void step2BtnClicked(MouseEvent event) { 
+    	 if (isStep1Done && !isStep2Done) { 
+             descriptionArea.setText(readStepDescription("Step2.txt"));
+             
+             // Sửa đoạn này: Lớp con trả về true thì mới tính là hoàn thành Step 2
+             boolean isSuccess = handleStep2Animation(); 
+             
+             if (isSuccess) {
+                 isStep2Done = true; 
+             } else {
+                 isStep2Done = false; // Thất bại thì không cho bật cờ xong Step 2
+             }
+         }
     }
     
     // Thay đổi định nghĩa hàm hook ở lớp cha thành kiểu boolean, mặc định trả về true
     
     @FXML
-    void step3BtnPressed(ActionEvent event) { handleStep3Logic(); }
-
-    @FXML
-    private void step3ImageClicked(MouseEvent event) { handleStep3Logic(); }
-
-    private void handleStep3Logic() {
-        if (isStep1Done && isStep2Done && !isStep3Done) {
+    void step3BtnClicked(MouseEvent event) {
+    	if (isStep1Done && isStep2Done && !isStep3Done) {
             descriptionArea.setText(readStepDescription("Step3.txt"));
             handleStep3Animation();
             isStep3Done = true;
@@ -166,34 +151,24 @@ public abstract class InfectionProcessController {
     protected void handleStep3Animation() { }
 
     @FXML
-    void backToInfoBtnPressed(ActionEvent event) throws Exception { showVirusInformation(event); }
+    void backToInfoBtnClicked(MouseEvent event) throws Exception { 
+    	 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/VirusInformation.fxml"));
 
-    @FXML
-    private void backToInfoImageClicked(MouseEvent event) throws Exception { showVirusInformation(event); }
-
-    private void showVirusInformation(Event event) throws Exception {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/VirusInformation.fxml"));
-
-        Virus freshVirus = VirusFactory.create(this.virus.getName());
-        VirusInformationController controller = new VirusInformationController(freshVirus);
-        loader.setController(controller);
-        Parent root = loader.load();
-        stage.setTitle("VIRUS INFORMATION");
-        stage.setScene(new Scene(root));
-        stage.sizeToScene();
-        stage.centerOnScreen();
-        stage.show();
+         Virus freshVirus = VirusFactory.create(this.virus.getName());
+         VirusInformationController controller = new VirusInformationController(freshVirus);
+         loader.setController(controller);
+         Parent root = loader.load();
+         stage.setTitle("VIRUS INFORMATION");
+         stage.setScene(new Scene(root));
+         stage.sizeToScene();
+         stage.centerOnScreen();
+         stage.show();
     }
 
     @FXML
-    void backToMainMenuBtnPressed(ActionEvent event) throws Exception { showMainMenu(event); }
-
-    @FXML
-    private void backToMainMenuImageClicked(MouseEvent event) throws Exception { showMainMenu(event); }
-
-    private void showMainMenu(Event event) throws Exception {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    void backToMainMenuBtnClicked(MouseEvent event) throws Exception { 
+    	Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainMenuFrame.fxml"));
         loader.setController(new MainMenuController());
         Parent root = loader.load();

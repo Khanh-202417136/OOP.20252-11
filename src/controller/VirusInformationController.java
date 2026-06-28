@@ -84,7 +84,7 @@ public class VirusInformationController {
             imgView.setImage(readOverviewImage());
 
             String componentNames = String.join(", ", virusElementMap.keySet());
-            nameArea.setText(virus.getName());
+            nameArea.setText("Name: " + virus.getName());
             structureArea.setText("Overview structure of " + virus.getName() + " includes:\n" + componentNames);
             functionArea.setText("");
         });
@@ -99,9 +99,14 @@ public class VirusInformationController {
                 VirusElement compData = virusElementMap.get(componentName);
                 if (compData != null) {
                     imgView.setImage(readComponentImage(componentName));
-                    nameArea.setText(readComponentFile(componentName, "name.txt"));
-                    structureArea.setText(readComponentFile(componentName, "structure.txt"));
-                    functionArea.setText(readComponentFile(componentName, "function.txt"));
+                    
+                    String nameText = readComponentFile(componentName, "name.txt");
+                    String structureText = readComponentFile(componentName, "structure.txt");
+                    String functionText = readComponentFile(componentName, "function.txt");
+                    
+                    nameArea.setText("Name: " + nameText);
+                    structureArea.setText("Structure:\n" + structureText);
+                    functionArea.setText("Function:\n" + functionText);
                 }
             });
 
@@ -162,42 +167,24 @@ public class VirusInformationController {
     }
 
     @FXML
-    void backBtnPressed(ActionEvent event) throws IOException {
-        showMainMenu(event);
+    void backBtnClicked(MouseEvent event) throws IOException {
+    	 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainMenuFrame.fxml"));
+
+         MainMenuController controller = new MainMenuController();
+         loader.setController(controller);
+
+         Parent root = loader.load();
+         stage.setTitle("VIRUS MAIN MENU");
+         stage.setScene(new Scene(root));
+         stage.sizeToScene();
+         stage.centerOnScreen();
+         stage.show();
     }
 
     @FXML
-    private void backImageClicked(MouseEvent event) throws IOException {
-        showMainMenu(event);
-    }
-
-    private void showMainMenu(Event event) throws IOException {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainMenuFrame.fxml"));
-
-        MainMenuController controller = new MainMenuController();
-        loader.setController(controller);
-
-        Parent root = loader.load();
-        stage.setTitle("VIRUS MAIN MENU");
-        stage.setScene(new Scene(root));
-        stage.sizeToScene();
-        stage.centerOnScreen();
-        stage.show();
-    }
-
-    @FXML
-    void showInfectionBtnPressed(ActionEvent event) throws IOException {
-        showInfectionProcess(event);
-    }
-
-    @FXML
-    private void showInfectionImageClicked(MouseEvent event) throws IOException {
-        showInfectionProcess(event);
-    }
-
-    private void showInfectionProcess(Event event) throws IOException {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    void showInfectionBtnClicked(MouseEvent event) throws IOException {
+    	Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/InfectionProcess.fxml"));
         cell.ReceptorType userSelectedReceptor = receptorComboBox.getValue();
         InfectionProcessController controller = createAttackController(this.virus,userSelectedReceptor);
@@ -210,6 +197,8 @@ public class VirusInformationController {
         stage.centerOnScreen();
         stage.show();
     }
+
+
 // Review lại đoạn này
     private InfectionProcessController createAttackController(Virus virus,cell.ReceptorType receptor) {
         switch (virus.getName()) {

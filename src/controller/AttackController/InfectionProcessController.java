@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
+import cell.CellElement;
 import cell.HostCell;
 import controller.MainMenuController;
 import controller.VirusInformationController;
@@ -58,7 +59,6 @@ public abstract class InfectionProcessController {
     }
 
     protected abstract HostCell initHostCell();
-
     @FXML
     public void initialize() {
         loadControlImages();
@@ -67,8 +67,8 @@ public abstract class InfectionProcessController {
             
             cell = initHostCell();
             
-            cell.getMembrane().setInfectionState(0);
-            cell.getNucleus().setInfectionState(0);
+            cell.getMembrane().setInfectionState(CellElement.InfectionState.UNINFECTED);
+            cell.getNucleus().setInfectionState(CellElement.InfectionState.UNINFECTED);
         } catch (Exception e) {
             e.printStackTrace();
         }

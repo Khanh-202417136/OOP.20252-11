@@ -70,7 +70,6 @@ public class VirusInformationController {
                 receptorComboBox.setValue(envVirus.getDefaultReceptor());
                 
             } else {
-                // Nếu là virus trần (Adeno, Polio): Xóa sổ hoàn toàn để tránh rác
                 receptorRow.setVisible(false);  
                 receptorRow.setManaged(false);  
             }

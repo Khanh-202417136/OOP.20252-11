@@ -16,7 +16,7 @@ public class Covid19 extends EnvelopedVirus {
     }
     public void fusionAttack(HostCell cell){
         CellElement membrane = cell.getMembrane();
-        membrane.setInfectionState(1);
+        membrane.setInfectionState(CellElement.InfectionState.INFECTING);
     }
     public HashMap<String, VirusElement> getFields() {
 		HashMap<String, VirusElement> fieldValues = super.getFields();

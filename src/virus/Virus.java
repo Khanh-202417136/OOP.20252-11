@@ -1,6 +1,7 @@
 package virus;
 import java.util.HashMap;
 
+import cell.CellElement;
 import cell.HostCell;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
@@ -42,6 +43,6 @@ public abstract class Virus extends StackPane {
     }
       public void attackNucleus(HostCell cell, Virus virus){
         cell.getChildren().add(virus);
-        cell.getNucleus().setInfectionState(2);
+        cell.getNucleus().setInfectionState(CellElement.InfectionState.INFECTED);
     }
 }

@@ -59,9 +59,9 @@ public class HIVAttackController extends EnvelopedAttackController {
                 
                 // 
                 movePartial.setOnFinished(ev -> {
-                     descriptionArea.appendText("\n[SUCCESS] Glycoprotein đã khớp với thụ thể " 
-                                                + currentCellReceptor.getDisplayName() + ". Đang tạo túi Vesicle...");
-                });
+                    descriptionArea.appendText("\n[SUCCESS] Glycoprotein successfully matched with receptor " 
+                                               + currentCellReceptor.getDisplayName() + ". Creating vesicle...");
+               });
                 
                 movePartial.play();
             });

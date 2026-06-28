@@ -39,7 +39,7 @@ public class CovidAttackController extends EnvelopedAttackController {
             
             moveCloser.setOnFinished(e -> {
                 covid.fusionAttack(getCell());
-                descriptionArea.appendText("\n[SUCCESS] Glycoprotein (Spike) đã khớp với thụ thể " 
+                descriptionArea.appendText("\n[SUCCESS] Glycoprotein (Spike) successfully matched with receptor " 
                                            + currentCellReceptor.getDisplayName() + "!");
             });
             
@@ -60,7 +60,7 @@ public class CovidAttackController extends EnvelopedAttackController {
         for (VirusElement component : covid.getFields().values()) {
             if (!component.equals(covid.getAcidNucleic())) {
                 FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.5), component);
-                fadeOut.setFromValue(1.0); // Chỉnh lại từ 2.0 thành 1.0 cho chuẩn Opacity
+                fadeOut.setFromValue(1.0); 
                 fadeOut.setToValue(0.0);
                 fadeOut.play();
                 fadeOut.setOnFinished(e -> {
@@ -76,7 +76,6 @@ public class CovidAttackController extends EnvelopedAttackController {
     
         enterNucleus.setOnFinished(e -> {
             covid.attackNucleus(getCell(), covid);
-            descriptionArea.appendText("\n[COMPLETED] Vật chất di truyền đã xâm nhập thành công vào nhân tế bào.");
         });
     
         enterNucleus.play();

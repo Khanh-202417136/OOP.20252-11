@@ -25,7 +25,7 @@ public class HivVirus extends EnvelopedVirus implements Vesicle {
     @Override
     public void fusionAttack(HostCell cell) {
         CellElement nucleus = cell.getNucleus();
-        nucleus.setInfectionState(1);
+        nucleus.setInfectionState(CellElement.InfectionState.INFECTING);
     }
     @Override
     public HashMap<String, VirusElement> getFields() {

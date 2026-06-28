@@ -25,7 +25,7 @@ public class HivVirus extends EnvelopedVirus implements Vesicle {
     @Override
     public void fusionAttack(HostCell cell) {
         CellElement nucleus = cell.getNucleus();
-        nucleus.setInfectionState(1);
+        nucleus.setInfectionState(CellElement.InfectionState.INFECTING);
     }
     @Override
     public HashMap<String, VirusElement> getFields() {
@@ -50,4 +50,12 @@ public class HivVirus extends EnvelopedVirus implements Vesicle {
     public VirusElement getProteinMatrix() {
         return proteinMatrix;
     }
+    public boolean canInfect(cell.ReceptorType targetReceptor) {
+        return targetReceptor == cell.ReceptorType.CD4 || targetReceptor == cell.ReceptorType.CXCR4;
+    }
+    @Override
+    public cell.ReceptorType getDefaultReceptor() {
+        return cell.ReceptorType.CD4;
+    }
+    
 }

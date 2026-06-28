@@ -16,7 +16,7 @@ public class Covid19 extends EnvelopedVirus {
     }
     public void fusionAttack(HostCell cell){
         CellElement membrane = cell.getMembrane();
-        membrane.setInfectionState(1);
+        membrane.setInfectionState(CellElement.InfectionState.INFECTING);
     }
     public HashMap<String, VirusElement> getFields() {
 		HashMap<String, VirusElement> fieldValues = super.getFields();
@@ -28,6 +28,12 @@ public class Covid19 extends EnvelopedVirus {
 
 		return fieldValues;
 	}
+    public boolean canInfect(cell.ReceptorType targetReceptor) {
+        return targetReceptor == cell.ReceptorType.ACE2 || targetReceptor == cell.ReceptorType.NRP1;
+    }
+    public cell.ReceptorType getDefaultReceptor() {
+        return cell.ReceptorType.ACE2;
+    }
 
 
 

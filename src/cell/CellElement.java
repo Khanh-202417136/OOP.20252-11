@@ -8,8 +8,12 @@ public class CellElement extends ImageView {
     private final Image uninfectedImg;
     private final Image infectingImg;
     private final Image infectedImg;
-    private int infectionState = 0;
-
+    private InfectionState currentState = InfectionState.UNINFECTED;
+    public enum InfectionState {
+        UNINFECTED, // 
+        INFECTING,  // 
+        INFECTED    // 
+    }
     public CellElement(Image uninfectedImg, Image infectingImg, Image infectedImg) {
         this.uninfectedImg = uninfectedImg;
         this.infectingImg = infectingImg;
@@ -23,7 +27,7 @@ public class CellElement extends ImageView {
         URL uninfectedUrl = loader.getResource(basePath + "uninfected.png");
         URL infectingUrl = loader.getResource(basePath + "infecting.png");
         URL infectedUrl = loader.getResource(basePath + "infected.png");
-
+        
         Image uninfectedImgData = (uninfectedUrl != null) ? new Image(uninfectedUrl.toExternalForm()) : null;
         Image infectingImgData = (infectingUrl != null) ? new Image(infectingUrl.toExternalForm()) : null;
         Image infectedImgData = (infectedUrl != null) ? new Image(infectedUrl.toExternalForm()) : null;
@@ -31,29 +35,27 @@ public class CellElement extends ImageView {
         return new CellElement(uninfectedImgData, infectingImgData, infectedImgData);
     }
 
-    public void setInfectionState(int state) {
-        this.infectionState = state;
+    public void setInfectionState(InfectionState state) {
+        this.currentState = state;
+        
         switch (state) {
-            case 0:
+            case UNINFECTED:
                 this.setImage(this.uninfectedImg);
                 break;
-            case 1:
+            case INFECTING:
                 this.setImage(this.infectingImg);
                 break;
-            case 2:
+            case INFECTED:
                 this.setImage(this.infectedImg);
-                break;
-            default:
-                this.setImage(this.uninfectedImg);
                 break;
         }
     }
 
-    public int getInfectionState() {
-        return this.infectionState;
+    public InfectionState getInfectionState() {
+        return this.currentState;
     }
 
     public boolean getIsInfected() {
-        return this.infectionState > 0;
+        return this.currentState != InfectionState.UNINFECTED;
     }
 }

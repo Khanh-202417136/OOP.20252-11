@@ -12,15 +12,14 @@ public abstract class EnvelopedVirus extends Virus {
         this.lipidBilayer = lipidBilayer;
         this.glycoProtein = glycoProtein;
     }
-    public void attackNucleus(HostCell cell, Virus virus){
-        cell.getChildren().add(virus);
-        cell.getNucleus().setInfectionState(2);
-    }
+
     public VirusElement getLipidBilayer(){
         return lipidBilayer;
     }
     public VirusElement getGlycoProtein(){
         return glycoProtein;
     }
+    public abstract boolean canInfect(cell.ReceptorType targetReceptor);
     public abstract void fusionAttack(HostCell hostCell);
+    public abstract cell.ReceptorType getDefaultReceptor();
 }

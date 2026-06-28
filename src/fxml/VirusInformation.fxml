@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TitledPane?>
@@ -21,7 +22,7 @@
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </padding>
                <children>
-                  <StackPane alignment="CENTER" maxHeight="46.0" maxWidth="132.0" minHeight="46.0" minWidth="132.0" onMouseClicked="#backImageClicked" pickOnBounds="true" prefHeight="46.0" prefWidth="132.0" style="-fx-cursor: hand;">
+                  <StackPane alignment="CENTER" maxHeight="46.0" maxWidth="132.0" minHeight="46.0" minWidth="132.0" onMouseClicked="#backBtnClicked" pickOnBounds="true" prefHeight="46.0" prefWidth="132.0" style="-fx-cursor: hand;">
                      <HBox.margin>
                         <Insets top="5.0" />
                      </HBox.margin>
@@ -51,6 +52,19 @@
                                     <Font name="System Bold" size="32.0" />
                                  </font>
                               </Label>
+                              <HBox fx:id="receptorRow" alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label text="Host Cell Receptor:" textFill="#1f2937">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ComboBox fx:id="receptorComboBox" prefWidth="180.0" style="-fx-background-color: white; -fx-border-color: #7C3AED; -fx-border-radius: 5; -fx-background-radius: 5;" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets left="15.0" right="15.0" />
+                                 </VBox.margin>
+                              </HBox>
                               <TextArea fx:id="nameArea" editable="false" prefHeight="53.0" prefWidth="346.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Name:" wrapText="true" />
                               <TextArea fx:id="structureArea" editable="false" prefHeight="200.0" prefWidth="200.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Structure:" wrapText="true" />
                               <TextArea fx:id="functionArea" editable="false" prefHeight="200.0" prefWidth="200.0" style="-fx-control-inner-background: rgba(255,255,255,0.88);" text="Function:" wrapText="true" />
@@ -90,7 +104,7 @@
          <bottom>
             <StackPane prefHeight="82.0" prefWidth="936.0" BorderPane.alignment="CENTER">
                <children>
-                  <StackPane alignment="CENTER" maxHeight="62.0" maxWidth="280.0" minHeight="62.0" minWidth="280.0" onMouseClicked="#showInfectionImageClicked" pickOnBounds="true" prefHeight="62.0" prefWidth="280.0" style="-fx-cursor: hand;">
+                  <StackPane alignment="CENTER" maxHeight="62.0" maxWidth="280.0" minHeight="62.0" minWidth="280.0" onMouseClicked="#showInfectionBtnClicked" pickOnBounds="true" prefHeight="62.0" prefWidth="280.0" style="-fx-cursor: hand;">
                      <children>
                         <ImageView fx:id="showInfectionImage" fitHeight="62.0" fitWidth="280.0" mouseTransparent="true" preserveRatio="false" />
                         <Label alignment="CENTER" mouseTransparent="true" prefHeight="62.0" prefWidth="280.0" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(one-pass-box, rgba(15,23,42,0.65), 1, 0, 1, 1);" text="SHOW INFECTION" textAlignment="CENTER" />

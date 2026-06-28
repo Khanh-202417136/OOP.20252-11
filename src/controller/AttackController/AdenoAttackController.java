@@ -9,7 +9,7 @@ import virus.Virus;
 import virus.VirusElement;
 import virus.nonenvelopedvirus.AdenoVirus;
 
-public class AdenoAttackController extends InfectionProcessController {
+public class AdenoAttackController extends NonEnvelopedAttackController {
 
     private AdenoVirus adeno;
     private VirusElement vesicle;
@@ -22,8 +22,8 @@ public class AdenoAttackController extends InfectionProcessController {
     }
 
     @Override
-    protected void handleStep2Animation() {
-        if (adeno == null) return;
+    protected boolean handleStep2Animation() {
+        if (adeno == null) return false;
 
         for (VirusElement component : adeno.getFields().values()) {
             if (!component.equals(adeno.getAcidNucleic())) {
@@ -46,13 +46,14 @@ public class AdenoAttackController extends InfectionProcessController {
             }
 
             TranslateTransition movePartial = new TranslateTransition(Duration.seconds(1.5), adeno);
-            movePartial.setByX(getCell().getLayoutX() - adeno.getLayoutX() - 150);
+            movePartial.setByX(getCell().getLayoutX() - adeno.getLayoutX() - 240);
             movePartial.setByY(getCell().getLayoutY() - adeno.getLayoutY() + 100);
             adeno.penetrationAttack(getCell());
 
             movePartial.play();
         });
         makeVesicle.play();
+        return true;
     }
 
     @Override
@@ -73,7 +74,7 @@ public class AdenoAttackController extends InfectionProcessController {
         waitFade.setOnFinished(e -> {
 
             TranslateTransition moveToCellMembrane = new TranslateTransition(Duration.seconds(1.5), adeno);
-            moveToCellMembrane.setByX(80);
+            moveToCellMembrane.setByX(70);
 
             moveToCellMembrane.setOnFinished(ev -> {
 

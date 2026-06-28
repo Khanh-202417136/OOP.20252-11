@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
 
+import cell.ReceptorType;
 import controller.AttackController.AdenoAttackController;
 import controller.AttackController.CovidAttackController;
 import controller.AttackController.HIVAttackController;
@@ -17,6 +18,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
@@ -24,6 +26,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import cell.ReceptorType;
 
 import virus.Virus;
 import virus.VirusElement;
@@ -43,6 +46,8 @@ public class VirusInformationController {
     @FXML private ImageView backImage;
     @FXML private ImageView showInfectionImage;
     @FXML private HBox componentButtonBox;
+    @FXML private ComboBox<ReceptorType> receptorComboBox;
+    @FXML private HBox receptorRow;
 
     public VirusInformationController(Virus virus) {
         this.virus = virus;
@@ -55,8 +60,22 @@ public class VirusInformationController {
 
         virusTypeLabel.setText(virus.getClass().getSuperclass().getSimpleName());
         virusNameLabel.setText(virus.getName());
+        // thêm mới
+        if (receptorComboBox != null && receptorRow != null) {
+            if (virus instanceof virus.envelopedvirus.EnvelopedVirus) {
+                receptorRow.setVisible(true);
+                receptorRow.setManaged(true);
+                virus.envelopedvirus.EnvelopedVirus envVirus = (virus.envelopedvirus.EnvelopedVirus) virus;
+                receptorComboBox.setItems(javafx.collections.FXCollections.observableArrayList(cell.ReceptorType.values()));
+                receptorComboBox.setValue(envVirus.getDefaultReceptor());
+                
+            } else {
+                receptorRow.setVisible(false);  
+                receptorRow.setManaged(false);  
+            }
+        }
+        // thêm mới
         componentButtonBox.getChildren().clear();
-
         Button defaultBtn = new Button("Overview");
         defaultBtn.setStyle("-fx-background-color: #7C3AED; -fx-text-fill: white; -fx-background-radius: 10;");
 
@@ -64,7 +83,7 @@ public class VirusInformationController {
             imgView.setImage(readOverviewImage());
 
             String componentNames = String.join(", ", virusElementMap.keySet());
-            nameArea.setText(virus.getName());
+            nameArea.setText("Name: " + virus.getName());
             structureArea.setText("Overview structure of " + virus.getName() + " includes:\n" + componentNames);
             functionArea.setText("");
         });
@@ -79,9 +98,14 @@ public class VirusInformationController {
                 VirusElement compData = virusElementMap.get(componentName);
                 if (compData != null) {
                     imgView.setImage(readComponentImage(componentName));
-                    nameArea.setText(readComponentFile(componentName, "name.txt"));
-                    structureArea.setText(readComponentFile(componentName, "structure.txt"));
-                    functionArea.setText(readComponentFile(componentName, "function.txt"));
+                    
+                    String nameText = readComponentFile(componentName, "name.txt");
+                    String structureText = readComponentFile(componentName, "structure.txt");
+                    String functionText = readComponentFile(componentName, "function.txt");
+                    
+                    nameArea.setText("Name: " + nameText);
+                    structureArea.setText("Structure:\n" + structureText);
+                    functionArea.setText("Function:\n" + functionText);
                 }
             });
 
@@ -142,44 +166,27 @@ public class VirusInformationController {
     }
 
     @FXML
-    void backBtnPressed(ActionEvent event) throws IOException {
-        showMainMenu(event);
+    void backBtnClicked(MouseEvent event) throws IOException {
+    	 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainMenuFrame.fxml"));
+
+         MainMenuController controller = new MainMenuController();
+         loader.setController(controller);
+
+         Parent root = loader.load();
+         stage.setTitle("VIRUS MAIN MENU");
+         stage.setScene(new Scene(root));
+         stage.sizeToScene();
+         stage.centerOnScreen();
+         stage.show();
     }
 
     @FXML
-    private void backImageClicked(MouseEvent event) throws IOException {
-        showMainMenu(event);
-    }
-
-    private void showMainMenu(Event event) throws IOException {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/MainMenuFrame.fxml"));
-
-        MainMenuController controller = new MainMenuController();
-        loader.setController(controller);
-
-        Parent root = loader.load();
-        stage.setTitle("VIRUS MAIN MENU");
-        stage.setScene(new Scene(root));
-        stage.sizeToScene();
-        stage.centerOnScreen();
-        stage.show();
-    }
-
-    @FXML
-    void showInfectionBtnPressed(ActionEvent event) throws IOException {
-        showInfectionProcess(event);
-    }
-
-    @FXML
-    private void showInfectionImageClicked(MouseEvent event) throws IOException {
-        showInfectionProcess(event);
-    }
-
-    private void showInfectionProcess(Event event) throws IOException {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    void showInfectionBtnClicked(MouseEvent event) throws IOException {
+    	Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("fxml/InfectionProcess.fxml"));
-        InfectionProcessController controller = createAttackController(this.virus);
+        cell.ReceptorType userSelectedReceptor = receptorComboBox.getValue();
+        InfectionProcessController controller = createAttackController(this.virus,userSelectedReceptor);
         loader.setController(controller);
 
         Parent root = loader.load();
@@ -190,15 +197,19 @@ public class VirusInformationController {
         stage.show();
     }
 
-    private InfectionProcessController createAttackController(Virus virus) {
+
+// Review lại đoạn này
+    private InfectionProcessController createAttackController(Virus virus,cell.ReceptorType receptor) {
         switch (virus.getName()) {
-            case "Covid": return new CovidAttackController(virus);
-            case "HIV": return new HIVAttackController(virus);
+            case "Covid": return new CovidAttackController(virus,receptor);
+            case "HIV": return new HIVAttackController(virus,receptor);
             case "Adeno": return new AdenoAttackController(virus);
             case "Polio": return new PolioAttackController(virus);
-            default: return new InfectionProcessController(virus);
+            default: 
+            throw new IllegalArgumentException("Unknown virus type for simulation.");
         }
     }
+// Review lại đoạn này
 
     private void loadScreenImages() {
         setImage(infoBackgroundImage, "/images/backgrounds/panel_background.png");

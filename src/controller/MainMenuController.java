@@ -94,159 +94,92 @@ public class MainMenuController {
     // =========================
     // MAIN MENU BUTTONS
     // =========================
-    @FXML
-    private void handleSelectType(ActionEvent event) {
-        handleSelectTypeLogic();
-    }
-
+    
     @FXML
     private void handleSelectTypeImageClicked(MouseEvent event) {
-        handleSelectTypeLogic();
-    }
-
-    private void handleSelectTypeLogic() {
-        try {
-            Parent panel = loadSubview("/fxml/VirusTypePanel.fxml");
-            contentArea.getChildren().setAll(panel);
-            loadPanelBackgroundImage();
-            loadVirusTypeImages();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @FXML
-    private void handleHelp(ActionEvent event) {
-        handleHelpLogic();
+    	 try {
+             Parent panel = loadSubview("/fxml/VirusTypePanel.fxml");
+             contentArea.getChildren().setAll(panel);
+             loadPanelBackgroundImage();
+             loadVirusTypeImages();
+         } catch (IOException e) {
+             e.printStackTrace();
+         }
     }
 
     @FXML
     private void handleHelpImageClicked(MouseEvent event) {
-        handleHelpLogic();
+    	 try {
+             Parent panel = loadSubview("/fxml/HelpPanel.fxml");
+             contentArea.getChildren().setAll(panel);
+             helpIndex = 0;
+             loadPanelBackgroundImage();
+             loadHelpButtonImages();
+             updateHelpSlide();
+         } catch (IOException e) {
+             e.printStackTrace();
+         }
     }
 
-    private void handleHelpLogic() {
-        try {
-            Parent panel = loadSubview("/fxml/HelpPanel.fxml");
-            contentArea.getChildren().setAll(panel);
-            helpIndex = 0;
-            loadPanelBackgroundImage();
-            loadHelpButtonImages();
-            updateHelpSlide();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @FXML
-    private void handleQuit(ActionEvent event) {
-        handleQuitLogic();
-    }
 
     @FXML
     private void handleQuitImageClicked(MouseEvent event) {
-        handleQuitLogic();
-    }
-
-    private void handleQuitLogic() {
-        Platform.exit();
-    }
-
+    	Platform.exit();    }
+    
     // =========================
     // VIRUS TYPE PANEL BUTTONS
     // =========================
-    @FXML
-    private void handleEnvelope(ActionEvent event) {
-        handleEnvelopeLogic();
-    }
-
+    
     @FXML
     private void handleEnvelopeImageClicked(MouseEvent event) {
-        handleEnvelopeLogic();
-    }
-
-    private void handleEnvelopeLogic() {
-        try {
-            Parent panel = loadSubview("/fxml/VirusEnvelopedPanel.fxml");
-            contentArea.getChildren().setAll(panel);
-            loadPanelBackgroundImage();
-            loadEnvelopedPreviewImages();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @FXML
-    private void handleNonEnvelope(ActionEvent event) {
-        handleNonEnvelopeLogic();
+    	 try {
+             Parent panel = loadSubview("/fxml/VirusEnvelopedPanel.fxml");
+             contentArea.getChildren().setAll(panel);
+             loadPanelBackgroundImage();
+             loadEnvelopedPreviewImages();
+         } catch (IOException e) {
+             e.printStackTrace();
+         }
     }
 
     @FXML
     private void handleNonEnvelopeImageClicked(MouseEvent event) {
-        handleNonEnvelopeLogic();
-    }
-
-    private void handleNonEnvelopeLogic() {
-        try {
-            Parent panel = loadSubview("/fxml/VirusNonEnvelopedPanel.fxml");
-            contentArea.getChildren().setAll(panel);
-            loadPanelBackgroundImage();
-            loadNonEnvelopedPreviewImages();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    	 try {
+             Parent panel = loadSubview("/fxml/VirusNonEnvelopedPanel.fxml");
+             contentArea.getChildren().setAll(panel);
+             loadPanelBackgroundImage();
+             loadNonEnvelopedPreviewImages();
+         } catch (IOException e) {
+             e.printStackTrace();
+         }
     }
 
     // =========================
     // HELP PANEL BUTTONS
     // =========================
-    @FXML
-    private void handleClose(ActionEvent event) {
-        handleCloseLogic();
-    }
 
     @FXML
     private void handleCloseImageClicked(MouseEvent event) {
-        handleCloseLogic();
-    }
+    	showGreetingImage();    
+    	}
 
-    private void handleCloseLogic() {
-        showGreetingImage();
-    }
-
-    @FXML
-    private void handleLeft(ActionEvent event) {
-        handleLeftLogic();
-    }
+    
 
     @FXML
     private void handleLeftImageClicked(MouseEvent event) {
-        handleLeftLogic();
-    }
-
-    private void handleLeftLogic() {
-        if (helpIndex > 0) {
-            helpIndex--;
-            updateHelpSlide();
-        }
-    }
-
-    @FXML
-    private void handleNext(ActionEvent event) {
-        handleNextLogic();
+    	 if (helpIndex > 0) {
+             helpIndex--;
+             updateHelpSlide();
+         }
     }
 
     @FXML
     private void handleNextImageClicked(MouseEvent event) {
-        handleNextLogic();
-    }
-
-    private void handleNextLogic() {
-        if (helpIndex < helpImages.size() - 1) {
+    	if (helpIndex < helpImages.size() - 1) {
             helpIndex++;
             updateHelpSlide();
-        }
-    }
+    	}
+      }
 
     private void updateHelpSlide() {
         setImage(helpImageView, helpImages.get(helpIndex));
@@ -258,62 +191,28 @@ public class MainMenuController {
     // =========================
     // ENVELOPED VIRUS BUTTONS
     // =========================
-    @FXML
-    private void handleCovid(ActionEvent event) {
-        handleCovidLogic(event);
-    }
-
+  
     @FXML
     private void handleCovidImageClicked(MouseEvent event) {
-        handleCovidLogic(event);
-    }
-
-    private void handleCovidLogic(Event event) {
-        openVirusInformation(event, VirusFactory.create("Covid"));
-    }
-
-    @FXML
-    private void handleHIV(ActionEvent event) {
-        handleHIVLogic(event);
+    	openVirusInformation(event, VirusFactory.create("Covid"));
     }
 
     @FXML
     private void handleHIVImageClicked(MouseEvent event) {
-        handleHIVLogic(event);
-    }
-
-    private void handleHIVLogic(Event event) {
         openVirusInformation(event, VirusFactory.create("HIV"));
     }
 
     // =========================
     // NON-ENVELOPED VIRUS BUTTONS
     // =========================
-    @FXML
-    private void handleNonAdeno(ActionEvent event) {
-        handleNonAdenoLogic(event);
-    }
-
+   
     @FXML
     private void handleNonAdenoImageClicked(MouseEvent event) {
-        handleNonAdenoLogic(event);
-    }
-
-    private void handleNonAdenoLogic(Event event) {
         openVirusInformation(event, VirusFactory.create("Adeno"));
     }
 
     @FXML
-    private void handlePolio(ActionEvent event) {
-        handlePolioLogic(event);
-    }
-
-    @FXML
     private void handlePolioImageClicked(MouseEvent event) {
-        handlePolioLogic(event);
-    }
-
-    private void handlePolioLogic(Event event) {
         openVirusInformation(event, VirusFactory.create("Polio"));
     }
 

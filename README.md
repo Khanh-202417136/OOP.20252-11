@@ -2,7 +2,7 @@
 
 | MSSV | Họ và Tên | Nhiệm vụ (Tasks) |
 | :--- | :--- | :--- |
-| **202417222** | Phạm Duy Vũ | Virus Package + CovidAttackController + HIVAttackController + PolioAttackController + AdenoAttackController + Report + Morale Boosting |
+| **202417222** | Phạm Duy Vũ | Virus Package + CovidAttackController + HIVAttackController + PolioAttackController + AdenoAttackController + Report + Morale Boosting + Receptor Feature |
 | **202417187** | Dương Minh Quang | VirusInformationController + InfectionProcessController + Diagram |
 | **202417122** | Ngô Quang Hiếu | Design and Implement Main Menu Screen + MainMenuController + MainMenuDiagram |
 | **202417215** | Nguyễn Anh Tuấn | GUI Design Fix layout and animation |
